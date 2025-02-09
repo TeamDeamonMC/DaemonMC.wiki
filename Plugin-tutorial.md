@@ -7,7 +7,8 @@ This tutorial will show you how to create first plugin for DaemonMC.
 4. Add DaemonMC reference to your project (Right click on your project in "Solution Explorer", add project reference, check DaemonMC and OK)
 Now you should be able to use DaemonMC plugin API.
 This is simple example plugin showing plugin OnLoad, OnUnload and OnPlayerJoin events:
-`using DaemonMC;
+```
+using DaemonMC;
 using DaemonMC.Plugin.Plugin;
 
 namespace testPlugin
@@ -29,4 +30,5 @@ namespace testPlugin
             Console.WriteLine($"Player {player.Username} joined");
         }
     }
-}`
+}
+```
