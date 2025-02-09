@@ -6,6 +6,8 @@ This tutorial will show you how to create first plugin for DaemonMC.
 3. Add DaemonMC to your project (Right click on "Solution" in "Solution Explorer", Add, Existing project and open DaemonMC project file)
 4. Add DaemonMC reference to your project (Right click on your project in "Solution Explorer", add project reference, check DaemonMC and OK)
 Now you should be able to use DaemonMC plugin API.
+
+## Example plugin.
 This is simple example plugin showing plugin OnLoad, OnUnload and OnPlayerJoin events:
 ```
 using DaemonMC;
@@ -32,3 +34,6 @@ namespace testPlugin
     }
 }
 ```
+
+## Using plugins.
+Now you can export your plugin as dll file and put in DaemonMC plugin folder that is usually called "Plugins" and located in same folder as software.
