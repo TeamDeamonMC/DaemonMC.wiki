@@ -2,6 +2,7 @@
 This page includes all API methods supported by DaemonMC.
 ## Entity
 Entity spawn example.
+All entity variants can be found here [VanillaEntities](https://github.com/laz1444/DaemonMC/tree/main/DaemonMC/Entities/VanillaEntities)
 
 ```
 var entity = new Spider();
