@@ -29,7 +29,8 @@ Teleport player to specified location.
 
 ```player.Teleport(new Vector3(10, -20, 15));```
 ### SetFlag(ActorFlags, Bool)
-Enable (Bool - true) or disable (Bool - false) [ActorFlags](https://github.com/laz1444/DaemonMC/blob/main/DaemonMC/Network/Enumerations/ActorFlags.cs) data for the player. Don't forget to call also SendMetadata() after SetFlag(ActorFlags, Bool) to send updated values
+Enable (Bool - true) or disable (Bool - false) [ActorFlags](https://github.com/laz1444/DaemonMC/blob/main/DaemonMC/Network/Enumerations/ActorFlags.cs) data for the player.
+**Don't forget to call also SendMetadata() after SetFlag(ActorFlags, Bool) to send updated values.**
 
 ```player.SetFlag(ActorFlags.ONFIRE, true);```
 ### SendMetadata(Bool)
