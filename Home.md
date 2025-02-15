@@ -1,6 +1,6 @@
 # DaemonMC Wiki
 Here you can find everything related to plugins and more.
-## Default config file
+## DaemonMC.yaml
 Did your server's config file broke? Here. Copy and paste!
 ```
 #This will appear as server name in motd
