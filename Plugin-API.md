@@ -5,3 +5,8 @@ This page includes all API methods supported by DaemonMC.
 ```player.Teleport(new Vector3(10, -20, 15));```
 ### Send message
 ```player.SendMessage("This will appear in player's chat");```
+## Server
+### GetPlayer(EntityID)
+```Server.GetPlayer(123);```
+### GetWorld();
+```Server.GetWorld("My World");```
