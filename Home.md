@@ -18,3 +18,34 @@ spawnWorld: My World
 #Enable server internal Debug and Log.Debug messages
 debug: false
 ```
+## Commands
+DaemonMC comes with various game and debug commands.
+### shutdown
+Unload world and plugins, close the server.
+
+```/shutdown```
+### dev
+Enter Debug mode to access debugging commands and options.
+
+```/dev```
+### list
+Show table with all online players.
+
+```/list```
+### liste
+Show table with all spawned entities.
+
+```/liste```
+## Commands (Debug mode)
+### exit
+Leave debug mode and return to default command environment.
+
+```/exit```
+### actorflags
+Send specific [ActorFlags](https://github.com/laz1444/DaemonMC/blob/main/DaemonMC/Network/Enumerations/ActorFlags.cs) value to entity or player.
+
+```/actorflags <EntityID (long)> <ActorFlags (int)>```
+### pklog
+Enable or disable networking packet logger.
+
+```/pklog <enable (bool)>```
