@@ -28,6 +28,14 @@ Disconnect player from the server with message.
 Teleport player to specified location.
 
 ```player.Teleport(new Vector3(10, -20, 15));```
+### SetFlag(ActorFlags, Bool)
+Enable (Bool - true) or disable (Bool - false) [ActorFlags](https://github.com/laz1444/DaemonMC/blob/main/DaemonMC/Network/Enumerations/ActorFlags.cs) data for the player. Don't forget to call also SendMetadata() after SetFlag(ActorFlags, Bool) to send updated values
+
+```player.SetFlag(ActorFlags.ONFIRE, true);```
+### SendMetadata(Bool)
+Send to player itself (Bool - false) or broadcast (Bool - true) to every player this player updated metadata values.
+
+```player.SendMetadata(true);```
 ### SendMessage(String)
 Send chat message to specified player.
 
