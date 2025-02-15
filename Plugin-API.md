@@ -8,5 +8,5 @@ This page includes all API methods supported by DaemonMC.
 ## Server
 ### GetPlayer(EntityID)
 ```Server.GetPlayer(123);```
-### GetWorld();
+### GetWorld(String);
 ```Server.GetWorld("My World");```
