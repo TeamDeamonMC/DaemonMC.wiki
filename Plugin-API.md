@@ -10,10 +10,12 @@ entity.Spawn(world);
 ```
 ### Spawn(World)
 Spawns entity in specified world.
+
 ```Spawn(world);```
 
 ### Despawn()
 Despawns entity.
+
 ```Despawn();```
 
 ## Player
