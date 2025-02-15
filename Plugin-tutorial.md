@@ -39,3 +39,4 @@ Now you can continue building plugin using [Plugin API](https://github.com/laz14
 
 ## Using plugins.
 Now you can export your plugin as dll file and put in DaemonMC plugin folder that is usually called "Plugins" and located in same folder as software.
+Plugin count and names doesn't matter. Software will look for all .dll files in plugin folder.
