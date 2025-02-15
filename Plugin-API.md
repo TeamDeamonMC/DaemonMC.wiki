@@ -36,6 +36,10 @@ Enable (Bool - true) or disable (Bool - false) [ActorFlags](https://github.com/l
 Send to player itself (Bool - false) or broadcast (Bool - true) to every player this player updated metadata values.
 
 ```player.SendMetadata(true);```
+### SendLevelEvent(Vector3, LevelEvents)
+Send [LevelEvent](https://github.com/laz1444/DaemonMC/blob/main/DaemonMC/Network/Enumerations/LevelEvent.cs) to specified player.
+
+```player.SendLevelEvent(new Vector3(10, -50, 20), LevelEvents.ParticlesEvaporate);```
 ### SendMessage(String)
 Send chat message to specified player.
 
