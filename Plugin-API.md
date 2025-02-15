@@ -1,5 +1,21 @@
 # Plugin API
 This page includes all API methods supported by DaemonMC.
+## Entity
+Entity spawn example.
+
+```
+var entity = new Spider();
+entity.Position = Vector3(0, 0, 0);
+entity.Spawn(world);
+```
+### Spawn(World)
+Spawns entity in specified world.
+```Spawn(world);```
+
+### Despawn()
+Despawns entity.
+```Despawn();```
+
 ## Player
 ### Teleport(Vector3)
 Teleport player to specified location.
