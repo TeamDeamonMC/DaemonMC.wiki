@@ -20,6 +20,10 @@ Despawns entity.
 ```Despawn();```
 
 ## Player
+### Kick(String)
+Teleport player to specified location.
+
+```player.Kick("You have been kicked");```
 ### Teleport(Vector3)
 Teleport player to specified location.
 
