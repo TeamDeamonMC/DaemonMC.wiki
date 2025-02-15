@@ -21,7 +21,7 @@ Despawns entity.
 
 ## Player
 ### Kick(String)
-Teleport player to specified location.
+Disconnect player from the server with message.
 
 ```player.Kick("You have been kicked");```
 ### Teleport(Vector3)
