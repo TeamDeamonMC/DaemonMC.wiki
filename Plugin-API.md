@@ -32,11 +32,11 @@ Send chat message to specified player.
 ### GetPlayer(EntityID)
 Get Player object using EntityID;
 
-```Server.GetPlayer(123);```
+```Player player = Server.GetPlayer(123);```
 ### GetWorld(String);
 Get World object using World name
 
-```Server.GetWorld("My World");```
+```World world = Server.GetWorld("My World");```
 
 ### GetOnlinePlayers()
 Get array of Player objects currently on the server.
