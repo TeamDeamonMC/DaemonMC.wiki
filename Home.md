@@ -16,5 +16,5 @@ maxOnline: 10
 spawnWorld: My World
 
 #Enable server internal Debug and Log.Debug messages
-debug: true
+debug: false
 ```
