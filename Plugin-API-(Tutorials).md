@@ -35,7 +35,7 @@ You probably noticed that this is bool instead of void. That's because this is c
 
 **true** - means that server should continue handle and process packet internally.
 
-**False** - means that server should ignore received packet.
+**false** - means that server should ignore received packet.
 
 Example below shows how this can be used to prevent specific player from chatting.
 ```
@@ -52,4 +52,18 @@ public override bool OnPacketReceived(IPEndPoint ep, Packet packet)
     }
     return true;
 }
+```
+## OnPacketSent()
+This event is called when server sends packet to player. It's working similar like [OnPacketReceived()](https://github.com/laz1444/DaemonMC/wiki/Plugin-API-(Tutorials)#onpacketreceived) but you can work with processed packets by server just before they are going to be sent.
+
+Example bellow is showing how this can be used to add senders username to chat message.
+```
+        public override bool OnPacketSent(IPEndPoint ep, Packet packet)
+        {
+            if (packet is TextMessage textMessage)
+            {
+                textMessage.Message = $"{textMessage.Username} said {textMessage.Message}"; //let's edit TextMessage packet
+            }
+            return true;
+        }
 ```
