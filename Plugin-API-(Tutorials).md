@@ -32,9 +32,13 @@ public override bool OnPacketReceived(IPEndPoint ep, Packet packet)
 }
 ```
 You probably noticed that this is bool instead of void. That's because this is cancellable event.
+
 **true** - means that server should continue handle and process packet internally.
+
 **False** - means that server should ignore received packet.
+
 Example below shows how this can be used to prevent specific player from chatting.
+```
 public override bool OnPacketReceived(IPEndPoint ep, Packet packet)
 {
     if (packet is TextMessage textMessage)
