@@ -19,6 +19,9 @@ Despawns entity.
 
 ```Despawn();```
 
+## _Events_
+Check this page to learn how to use events: [Events](https://github.com/laz1444/DaemonMC/wiki/Plugin-API-(Examples)#events).
+
 ## Player
 ### Kick(String)
 Disconnect player from the server with message.
