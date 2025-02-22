@@ -1,4 +1,4 @@
-# Plugin API
+# Plugin API (Methods)
 This page includes all API methods supported by DaemonMC.
 ## Entity
 Entity spawn example.
