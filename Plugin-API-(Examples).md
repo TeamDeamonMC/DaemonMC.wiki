@@ -67,3 +67,13 @@ Example bellow is showing how this can be used to add senders username to chat m
             return true;
         }
 ```
+
+## OnPlayerJoined(Player)
+This event is called when player joined the server.
+This example is showing how to teleport player to specific location like worlds spawn.
+```
+public override void OnPlayerJoined(Player player)
+{
+    player.Teleport(new Vector3(2, -55, -11));
+}
+```
