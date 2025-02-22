@@ -17,17 +17,17 @@ namespace testPlugin
 {
     public class test : Plugin
     {
-        public void OnLoad()
+        public override void OnLoad()
         {
             Console.WriteLine("Test Plugin loaded!");
         }
 
-        public void OnUnload()
+        public override void OnUnload()
         {
             Console.WriteLine("Test Plugin unloaded!");
         }
 
-        public void OnPlayerJoin(Player player)
+        public override void OnPlayerJoin(Player player)
         {
             Console.WriteLine($"Player {player.Username} joined");
         }
