@@ -1,0 +1,51 @@
+# Events
+## OnLoad()
+This event is called one time at server startup.
+```
+public override void OnLoad()
+{
+    Console.WriteLine("Plugin loaded");
+}
+```
+
+## OnUnload()
+This event is called one time at server shutdown.
+```
+public override void OnUnload()
+{
+    Console.WriteLine("Plugin loaded");
+}
+```
+
+## OnPacketReceived()
+This event is called when server receive packet. This example is showing how to read what player said from text packet.
+```
+public override bool OnPacketReceived(IPEndPoint ep, Packet packet)
+{
+    if (packet is TextMessage textMessage)
+    {
+        var player = Server.GetPlayer(ep);
+        Console.WriteLine($"{player.Username} said {textMessage.Message}");
+    }
+    Console.WriteLine(packet.Id);
+    return true;
+}
+```
+You probably noticed that this is bool instead of void. That's because this is cancellable event.
+**true** - means that server should continue handle and process packet internally.
+**False** - means that server should ignore received packet.
+Example below shows how this can be used to prevent specific player from chatting.
+public override bool OnPacketReceived(IPEndPoint ep, Packet packet)
+{
+    if (packet is TextMessage textMessage)
+    {
+        var player = Server.GetPlayer(ep);
+        if(mutedPlayer.Contains(player.XUID)) //Why using XUID instead of Username? Players may change their username but XUID can't, it's like account id.
+        {
+            player.SendMessage("You are muted and can't chat.");
+            return false; //So let's ignore muted player's chat text packet because he is muted.
+        }
+    }
+    return true;
+}
+```
