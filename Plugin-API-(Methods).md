@@ -1,5 +1,7 @@
 # Plugin API (Methods)
 This page includes all API methods supported by DaemonMC.
+
+Check this page to learn how to use events: [Events](https://github.com/laz1444/DaemonMC/wiki/Plugin-API-(Examples)#events).
 ## Entity
 Entity spawn example.
 All entity variants can be found here [VanillaEntities](https://github.com/laz1444/DaemonMC/tree/main/DaemonMC/Entities/VanillaEntities)
@@ -18,9 +20,6 @@ Spawns entity in specified world.
 Despawns entity.
 
 ```Despawn();```
-
-## _Events_
-Check this page to learn how to use events: [Events](https://github.com/laz1444/DaemonMC/wiki/Plugin-API-(Examples)#events).
 
 ## Player
 ### Kick(String)
