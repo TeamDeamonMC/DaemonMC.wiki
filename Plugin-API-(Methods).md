@@ -1,4 +1,3 @@
-# Plugin API (Methods)
 This page includes all API methods supported by DaemonMC.
 
 Check this page to learn how to use events: [Events](https://github.com/laz1444/DaemonMC/wiki/Plugin-API-(Events)#events)
