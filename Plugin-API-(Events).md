@@ -1,4 +1,4 @@
-### OnLoad()
+## OnLoad()
 This event is called one time at server startup.
 ```
 public override void OnLoad()
@@ -7,7 +7,7 @@ public override void OnLoad()
 }
 ```
 
-### OnUnload()
+## OnUnload()
 This event is called one time at server shutdown.
 ```
 public override void OnUnload()
@@ -16,7 +16,7 @@ public override void OnUnload()
 }
 ```
 
-### OnPacketReceived(IPEndPoint, Packet)
+## OnPacketReceived(IPEndPoint, Packet)
 This event is called when server receive packet. This example is showing how to read what player said from text packet.
 ```
 public override bool OnPacketReceived(IPEndPoint ep, Packet packet)
@@ -52,7 +52,7 @@ public override bool OnPacketReceived(IPEndPoint ep, Packet packet)
     return true;
 }
 ```
-### OnPacketSent(IPEndPoint, Packet)
+## OnPacketSent(IPEndPoint, Packet)
 This event is called when server sends packet to player. It's working similar like [OnPacketReceived()](https://github.com/laz1444/DaemonMC/wiki/Plugin-API-(Tutorials)#onpacketreceived) but you can work with processed packets by server just before they are going to be sent.
 
 Example bellow is showing how this can be used to add senders username to chat message.
@@ -67,7 +67,7 @@ Example bellow is showing how this can be used to add senders username to chat m
         }
 ```
 
-### OnPlayerJoined(Player)
+## OnPlayerJoined(Player)
 This event is called when player joined the server.
 This example is showing how to teleport player to specific location like worlds spawn.
 ```
