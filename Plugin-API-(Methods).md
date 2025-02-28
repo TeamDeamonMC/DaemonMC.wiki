@@ -36,6 +36,9 @@ All entity variants can be found here [VanillaEntities](https://github.com/laz14
 ```
 var entity = new Spider();
 entity.Position = Vector3(0, 0, 0);
+entity.Skin = Skin.Create("Plugins/skin.png", "Plugins/geometry.json"); //Warning: This feature is exclusive for NPC entities.
+entity.NameTag = "Rocky";
+entity.SpawnAnimation = "idleAnimation";
 entity.Spawn(world);
 ```
 
@@ -150,6 +153,7 @@ Register animation found in your servers resource pack.
 ## Skin
 ### Create(string, string)
 This function create Skin object from provided .png texture and .json geometry data.
+
 ```Skin entitySkin = Skin.Create("Plugins/vipchest.png", "Plugins/vipchest.json");```
 
 ## Server
