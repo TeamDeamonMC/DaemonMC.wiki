@@ -33,7 +33,7 @@ namespace testPlugin
 }
 ```
 
-Now you can continue building plugin using [Plugin API](https://github.com/laz1444/DaemonMC/wiki/Plugin-API).
+Now you can continue building plugin using [Plugin API](https://github.com/laz1444/DaemonMC/wiki/Plugin-API-(Methods)).
 
 ## Using plugins.
 Now you can export your plugin as dll file and put in DaemonMC plugin folder that is usually called "Plugins" and located in same folder as software.
