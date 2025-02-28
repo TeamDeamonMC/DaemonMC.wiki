@@ -79,7 +79,7 @@ public override void OnPlayerJoined(Player player)
 ```
 
 ## OnPlayerMove(Player)
-This event is called every time when player moves, change head rotation. Example shows how to use this to make auto bride - place block under player.
+This event is called every time when player moves, change head rotation. Example shows how to use this to make auto bridge - place block under player.
 ```
 public override void OnPlayerMove(Player player)
 {
