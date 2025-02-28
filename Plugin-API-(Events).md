@@ -78,7 +78,7 @@ public override void OnPlayerJoined(Player player)
 }
 ```
 
-## OnPlayerMove(Player)
+## OnPlayerLeaved(Player)
 This event is called when player leaved the server.
 Example shows how to send leave message to online players.
 ```
