@@ -37,7 +37,7 @@ Move player to specified location. (For longer distances use [Teleport(Vector3)]
 ```player.MoveTo(new Vector3(10, -20, 15))```
 
 ### PlayAnimation(string, bool(optional))
-Broadcast (Bool - true) or send to only player itself (Bool - false) player animation registered by ResourcePackManager [RegisterAnimation](https://github.com/laz1444/DaemonMC/wiki/Plugin-API-(Methods)#registeranimationstring-string-string-stringoptional) (Bool - false).
+Broadcast (Bool - true) or send to only player itself (Bool - false) animation registered by ResourcePackManager [RegisterAnimation](https://github.com/laz1444/DaemonMC/wiki/Plugin-API-(Methods)#registeranimationstring-string-string-stringoptional) (Bool - false).
 
 ```player.PlayAnimation("CustomSpawnAnimation")```
 
