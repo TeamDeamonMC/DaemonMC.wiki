@@ -31,12 +31,12 @@ Unregister built-in or other registered commands that you don't need.
 
 ## Entity
 Entity spawn example.
-All entity variants can be found here [VanillaEntities](https://github.com/laz1444/DaemonMC/tree/main/DaemonMC/Entities/VanillaEntities)
+All entity variants can be found here [VanillaEntities](https://github.com/laz1444/DaemonMC/tree/main/DaemonMC/Entities/VanillaEntities) except ```CustomEntity()``` but it's usage is same.
 
 ```
 var entity = new Spider();
 entity.Position = Vector3(0, 0, 0);
-entity.Skin = Skin.Create("Plugins/skin.png", "Plugins/geometry.json"); //Warning: This feature is exclusive for NPC entities.
+entity.Skin = Skin.Create("Plugins/skin.png", "Plugins/geometry.json"); //Warning: This feature is exclusive for CustomEntity entities.
 entity.NameTag = "Rocky";
 entity.SpawnAnimation = "idleAnimation";
 entity.Spawn(world);
