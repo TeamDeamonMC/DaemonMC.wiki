@@ -31,7 +31,7 @@ Unregister built-in or other registered commands that you don't need.
 
 ## Entity
 Entity spawn example.
-All entity variants can be found here [VanillaEntities](https://github.com/laz1444/DaemonMC/tree/main/DaemonMC/Entities/VanillaEntities) except ```CustomEntity()``` but it's usage is same.
+All entity variants can be found here [VanillaEntities](https://github.com/laz1444/DaemonMC/tree/main/DaemonMC/Entities/VanillaEntities) except ```CustomEntity()``` but its usage is same.
 
 ```
 var entity = new Spider();
