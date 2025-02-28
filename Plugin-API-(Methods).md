@@ -37,7 +37,7 @@ Move player to specified location. (For longer distances use [Teleport(Vector3)]
 ```player.MoveTo(new Vector3(10, -20, 15))```
 
 ### PlayAnimation(string, bool(optional))
-Broadcast (Bool - true) or send to only player itself (Bool - false) player animation registered by ResourcePackManager (Bool - false).
+Broadcast (Bool - true) or send to only player itself (Bool - false) player animation registered by ResourcePackManager [RegisterAnimation](https://github.com/laz1444/DaemonMC/wiki/Plugin-API-(Methods)#registeranimationstring-string-string-stringoptional) (Bool - false).
 ```player.PlayAnimation("CustomSpawnAnimation")```
 
 ### Teleport(Vector3)
@@ -94,6 +94,7 @@ Set custom player permissions using [PermissionSet](https://github.com/laz1444/D
 ## ResourcePackManager
 ### RegisterAnimation(string, string, string, string(optional))
 Register animation found in your servers resource pack.
+
 ```ResourcePackManager.RegisterAnimation("vipchest", "controller.animation.humanoid.custom_controller", "animation.humanoid.custom.vipchest");```
 
 ## Server
