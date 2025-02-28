@@ -147,6 +147,11 @@ Register animation found in your servers resource pack.
 
 ```ResourcePackManager.RegisterAnimation("CustomSpawnAnimation", "controller.animation.humanoid.custom_controller", "animation.humanoid.custom.spawnAnimation");```
 
+## Skin
+### Create(string, string)
+This function create Skin object from provided .png texture and .json geometry data.
+```Skin entitySkin = Skin.Create("Plugins/vipchest.png", "Plugins/vipchest.json");```
+
 ## Server
 ### GetPlayer(EntityID)
 Get Player object using EntityID;
