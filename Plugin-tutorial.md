@@ -2,7 +2,7 @@
 This tutorial will show you how to create first plugin for DaemonMC.
 ## Setting up Visual studio.
 1. Create empty C# Net8 Class project.
-2. Add DaemonMC NuGet package to your project (Tools -> NuGet Package Manager -> Manage NuGet Packages for Solution, search DaemonMC choose checkbox Include prerelease, install).
+2. Add DaemonMC NuGet package to your project (Tools -> NuGet Package Manager -> Manage NuGet Packages for Solution, search DaemonMC, choose checkbox Include prerelease, install).
 Now you should be able to use DaemonMC plugin API.
 
 ## Example plugin.
