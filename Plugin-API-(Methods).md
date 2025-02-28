@@ -21,6 +21,11 @@ Despawns entity.
 ```Despawn();```
 
 ## Player
+### ChangeWorld(World, Vector3)
+Transfer player to another World.
+
+```player.ChangeWorld("SkyWars", new Vector3(0, 40, 0)) //"SkyWars" is world name for world found in worlds folder "SkyWars.mcworld"```
+
 ### Kick(String)
 Disconnect player from the server with message.
 
@@ -31,15 +36,14 @@ Move player to specified location. (For longer distances use [Teleport(Vector3)]
 
 ```player.MoveTo(new Vector3(10, -20, 15))```
 
+### PlayAnimation(string, bool(optional))
+Broadcast (Bool - true) or send to only player itself (Bool - false) player animation registered by ResourcePackManager (Bool - false).
+```player.PlayAnimation("CustomSpawnAnimation")```
+
 ### Teleport(Vector3)
 Teleport player to specified location.
 
 ```player.Teleport(new Vector3(10, -20, 15));```
-
-### SetFlag(ActorFlags, Bool)
-Enable (Bool - true) or disable (Bool - false) [ActorFlags](https://github.com/laz1444/DaemonMC/blob/main/DaemonMC/Network/Enumerations/ActorFlags.cs) data for the player. **Don't forget to call SendMetadata() after SetFlag(ActorFlags, Bool) to send updated values.**
-
-```player.SetFlag(ActorFlags.ONFIRE, true);```
 
 ### Send(Packet)
 Send custom data packet.
@@ -49,15 +53,20 @@ SetActorData SetActorData = new SetActorData
    EntityId = 22,
    Metadata = new Dictionary<ActorData, Metadata>() { { ActorData.VISIBLE_MOB_EFFECTS, new Metadata(1) } }
 };
-world.Send(SetActorData);
+player.Send(SetActorData);
 ```
+
+### SendAbilities(byte, byte)
+Change player permission levels.
+
+```player.SendAbilities(3, 0) //playerPermissions, commandPermissions```
 
 ### SendMetadata(Bool)
 Send to player itself (Bool - false) or broadcast (Bool - true) to every player this player updated metadata values.
 
 ```player.SendMetadata(true);```
 
-### SendLevelEvent(Vector3, LevelEvents)
+### SendLevelEvent(Vector3, LevelEvents, int(optional))
 Send [LevelEvent](https://github.com/laz1444/DaemonMC/blob/main/DaemonMC/Network/Enumerations/LevelEvent.cs) to specified player.
 
 ```player.SendLevelEvent(new Vector3(10, -50, 20), LevelEvents.ParticlesEvaporate);```
@@ -66,6 +75,16 @@ Send [LevelEvent](https://github.com/laz1444/DaemonMC/blob/main/DaemonMC/Network
 Send chat message to specified player.
 
 ```player.SendMessage("This will appear in player's chat");```
+
+### SetFlag(ActorFlags, Bool)
+Enable (Bool - true) or disable (Bool - false) [ActorFlags](https://github.com/laz1444/DaemonMC/blob/main/DaemonMC/Network/Enumerations/ActorFlags.cs) data for the player. **Don't forget to call SendMetadata() after SetFlag(ActorFlags, Bool) to send updated values.**
+
+```player.SetFlag(ActorFlags.ONFIRE, true);```
+
+### SetPermissions(PermissionSet)
+Set custom player permissions using [PermissionSet](https://github.com/laz1444/DaemonMC/blob/e36cd5715e9782e6fa41adc1b23315c13beb5d32/DaemonMC/Utils/Game/AbilitiesData.cs#L23) values.
+```player.SetPermissions(new PermissionSet() { Build = true, Mine = false, AttackMobs = true });```
+
 
 ## Server
 ### GetPlayer(EntityID)
@@ -100,17 +119,17 @@ world.Send(SetActorData);
 ### SendBlock(Block, int, int, int)
 Send block update to all players in this World using block coordinate system.
 
-```SendBlock(new DiamondBlock(), 10, 5, 2);```
+```world.SendBlock(new DiamondBlock(), 10, 5, 2);```
 
 ### SendBlock(Block, Vector3)
 Send block update to all players in this World using player position coordinate system.
 
-```SendBlock(new DiamondBlock(), player.Position);```
+```world.SendBlock(new DiamondBlock(), player.Position);```
 
 ### SendLevelEvent(Vector3, LevelEvents, int(optional))
 Send [LevelEvent](https://github.com/laz1444/DaemonMC/blob/main/DaemonMC/Network/Enumerations/LevelEvent.cs) to all players in this World.
 
-```SendLevelEvent(new Vector3(x, y, z), LevelEvents.ParticlesEvaporate);```
+```world.SendLevelEvent(new Vector3(x, y, z), LevelEvents.ParticlesEvaporate);```
 
 
 
