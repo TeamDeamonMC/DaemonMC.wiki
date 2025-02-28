@@ -8,7 +8,7 @@ Register new command with function.
 
 ```CommandManager.Register(new Command("hub", "Teleport back to hub"), tpHub);```
 
-You will also need to create function for every command that will get called on command use. Example below shows function for "hub" command including trasfering to hub World if players isn't there. 
+You will also need to create function for every command that will get called on command use. Example below shows function for "hub" command including trasfering to hub World if player isn't there. 
 
 ```
 private void tpHub(Player player)
