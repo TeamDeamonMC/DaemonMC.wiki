@@ -59,21 +59,31 @@ Get World object using World name
 Get array of Player objects currently on the server.
 
 ```Player[] onlinePlayers = Server.GetOnlinePlayers();```
-### Send(Packet)
-Send custom data packet to all players in this World.
-
 ## World
 Data sent using there methods is broadcasted to all players in specified World.
 
+### Send(Packet)
+Send custom data packet to all players in this World.
+```
+SetActorData SetActorData = new SetActorData
+{
+   EntityId = 22,
+   Metadata = new Dictionary<ActorData, Metadata>() { { ActorData.VISIBLE_MOB_EFFECTS, new Metadata(1) } }
+};
+world.Send(SetActorData);
+```
+
 ### SendBlock(Block, int, int, int)
 Send block update to all players in this World using block coordinate system.
+```SendBlock(new DiamondBlock(), 10, 5, 2);```
 
 ### SendBlock(Block, Vector3)
 Send block update to all players in this World using player position coordinate system.
+```SendBlock(new DiamondBlock(), player.Position);```
 
 ### SendLevelEvent(Vector3, LevelEvents, int(optional))
 Send [LevelEvent](https://github.com/laz1444/DaemonMC/blob/main/DaemonMC/Network/Enumerations/LevelEvent.cs) to all players in this World.
-
+```SendLevelEvent(new Vector3(x, y, z), LevelEvents.ParticlesEvaporate);```
 
 
 
