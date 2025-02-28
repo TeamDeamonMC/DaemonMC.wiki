@@ -101,12 +101,12 @@ Teleport player to specified location.
 ### Send(Packet)
 Send custom data packet.
 ```
-SetActorData SetActorData = new SetActorData
+SetActorData setActorData = new SetActorData
 {
    EntityId = 22,
    Metadata = new Dictionary<ActorData, Metadata>() { { ActorData.VISIBLE_MOB_EFFECTS, new Metadata(1) } }
 };
-player.Send(SetActorData);
+player.Send(setActorData);
 ```
 
 ### SendAbilities(byte, byte)
