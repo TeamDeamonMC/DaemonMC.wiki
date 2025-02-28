@@ -61,8 +61,8 @@ Example bellow is showing how this can be used to add senders username to chat m
         {
             if (packet is TextMessage textMessage)
             {
-                textMessage.Username = "";
                 textMessage.Message = $"{textMessage.Username} said {textMessage.Message}"; //let's edit TextMessage packet
+                 textMessage.Username = "";
             }
             return true;
         }
