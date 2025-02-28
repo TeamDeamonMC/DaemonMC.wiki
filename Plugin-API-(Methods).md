@@ -178,12 +178,12 @@ Data sent using there methods is broadcasted to all players in specified World.
 ### Send(Packet)
 Send custom data packet to all players in this World.
 ```
-SetActorData SetActorData = new SetActorData
+SetActorData setActorData = new SetActorData
 {
    EntityId = 22,
    Metadata = new Dictionary<ActorData, Metadata>() { { ActorData.VISIBLE_MOB_EFFECTS, new Metadata(1) } }
 };
-world.Send(SetActorData);
+world.Send(setActorData);
 ```
 
 ### SendBlock(Block, int, int, int)
@@ -204,5 +204,5 @@ Send [LevelEvent](https://github.com/laz1444/DaemonMC/blob/main/DaemonMC/Network
 ### SendMessage(String)
 Send chat message to all players in this World.
 
-```player.SendMessage("This will appear in player's chat");```
+```world.SendMessage("This will appear in player's chat");```
 
