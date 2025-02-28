@@ -49,7 +49,8 @@ SetActorData SetActorData = new SetActorData
    EntityId = 22,
    Metadata = new Dictionary<ActorData, Metadata>() { { ActorData.VISIBLE_MOB_EFFECTS, new Metadata(1) } }
 };
-world.Send(SetActorData);```
+world.Send(SetActorData);
+```
 
 ### SendMetadata(Bool)
 Send to player itself (Bool - false) or broadcast (Bool - true) to every player this player updated metadata values.
