@@ -7,15 +7,6 @@ public override void OnLoad()
 }
 ```
 
-## OnPlayerMove(Player)
-This event is called every time when player moves, change head rotation. Example shows how to use this to make auto bride - place block under player.
-```
-public override void OnPlayerMove(Player player)
-{
-    player.SendBlock(new DiamondBlock(), player.Position - new Vector3(0, -3, -0)); //player position - player height
-}
-```
-
 ## OnUnload()
 This event is called one time at server shutdown.
 ```
@@ -84,5 +75,14 @@ This example is showing how to teleport player to specific location like worlds 
 public override void OnPlayerJoined(Player player)
 {
     player.Teleport(new Vector3(2, -55, -11));
+}
+```
+
+## OnPlayerMove(Player)
+This event is called every time when player moves, change head rotation. Example shows how to use this to make auto bride - place block under player.
+```
+public override void OnPlayerMove(Player player)
+{
+    player.SendBlock(new DiamondBlock(), player.Position - new Vector3(0, -3, -0)); //player position - player height
 }
 ```
