@@ -79,6 +79,16 @@ public override void OnPlayerJoined(Player player)
 ```
 
 ## OnPlayerMove(Player)
+This event is called when player leaved the server.
+Example shows how to send leave message to online players.
+```
+public override void OnPlayerLeaved(Player player)
+{
+    player.CurrentWorld.SendMessage($"{player.Username} Leaved");
+}
+```
+
+## OnPlayerMove(Player)
 This event is called every time when player moves, change head rotation. Example shows how to use this to make auto bridge - place block under player.
 ```
 public override void OnPlayerMove(Player player)
