@@ -201,5 +201,8 @@ Send [LevelEvent](https://github.com/laz1444/DaemonMC/blob/main/DaemonMC/Network
 
 ```world.SendLevelEvent(new Vector3(x, y, z), LevelEvents.ParticlesEvaporate);```
 
+### SendMessage(String)
+Send chat message to all players in this World.
 
+```player.SendMessage("This will appear in player's chat");```
 
