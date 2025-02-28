@@ -24,7 +24,7 @@ private void tpHub(Player player)
 }
 ```
 
-## Unregister(string)
+### Unregister(string)
 Unregister built-in or other registered commands that you don't need.
 
 ```CommandManager.Unregister("about")```
