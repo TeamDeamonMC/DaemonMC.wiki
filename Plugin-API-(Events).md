@@ -12,7 +12,7 @@ This event is called every time when player moves, change head rotation. Example
 ```
 public override void OnPlayerMove(Player player)
 {
-    player.SendBlock(new DiamondBlock(), player.Position - new Vector3(0, -2, -0)); //player position - player height
+    player.SendBlock(new DiamondBlock(), player.Position - new Vector3(0, -3, -0)); //player position - player height
 }
 ```
 
