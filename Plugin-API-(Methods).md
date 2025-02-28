@@ -81,8 +81,14 @@ Enable (Bool - true) or disable (Bool - false) [ActorFlags](https://github.com/l
 
 ```player.SetFlag(ActorFlags.ONFIRE, true);```
 
+### SetNameTag(string)
+Change player display name that other players can see.
+
+```player.SetNameTag($"Mod {player.username}")```
+
 ### SetPermissions(PermissionSet)
 Set custom player permissions using [PermissionSet](https://github.com/laz1444/DaemonMC/blob/e36cd5715e9782e6fa41adc1b23315c13beb5d32/DaemonMC/Utils/Game/AbilitiesData.cs#L23) values.
+
 ```player.SetPermissions(new PermissionSet() { Build = true, Mine = false, AttackMobs = true });```
 
 
