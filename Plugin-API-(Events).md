@@ -55,7 +55,7 @@ public override bool OnPacketReceived(IPEndPoint ep, Packet packet)
 ## OnPacketSent(IPEndPoint, Packet)
 This event is called when server sends packet to player. It's working similar like [OnPacketReceived()](https://github.com/laz1444/DaemonMC/wiki/Plugin-API-(Tutorials)#onpacketreceived) but you can work with processed packets by server just before they are going to be sent.
 
-Example bellow is showing how this can be used to add senders username to chat message.
+Example below is showing how this can be used to add senders username to chat message.
 ```
         public override bool OnPacketSent(IPEndPoint ep, Packet packet)
         {
