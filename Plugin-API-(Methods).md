@@ -91,6 +91,10 @@ Set custom player permissions using [PermissionSet](https://github.com/laz1444/D
 
 ```player.SetPermissions(new PermissionSet() { Build = true, Mine = false, AttackMobs = true });```
 
+## ResourcePackManager
+### RegisterAnimation(string, string, string, string(optional))
+Register animation found in your servers resource pack.
+```ResourcePackManager.RegisterAnimation("vipchest", "controller.animation.humanoid.custom_controller", "animation.humanoid.custom.vipchest");```
 
 ## Server
 ### GetPlayer(EntityID)
