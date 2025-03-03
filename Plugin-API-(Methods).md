@@ -246,15 +246,22 @@ Send chat message from specific source.
 
 ![chatmessage](https://github.com/user-attachments/assets/cc5a7fa2-83af-42ae-99f4-4bbe0e2da09e)
 
-### SendMetadata(Bool)
-Send to player itself (Bool - false) or broadcast (Bool - true) to every player this player updated metadata values.
+### SendJukeboxPopup(String)
+Send jukebox like message popup.
 
-```player.SendMetadata(true);```
+``` player.SendJukeboxPopup("hi hi text message");```
+
+![jukeboxpopup](https://github.com/user-attachments/assets/2df46bae-803c-434f-96cb-0717091ccbcd)
 
 ### SendLevelEvent(Vector3, LevelEvents, int(optional))
 Send [LevelEvent](https://github.com/laz1444/DaemonMC/blob/main/DaemonMC/Network/Enumerations/LevelEvent.cs) to specified player.
 
 ```player.SendLevelEvent(new Vector3(10, -50, 20), LevelEvents.ParticlesEvaporate);```
+
+### SendMetadata(Bool)
+Send to player itself (Bool - false) or broadcast (Bool - true) to every player this player updated metadata values.
+
+```player.SendMetadata(true);```
 
 ### SendMessage(String)
 Send chat message to specified player.
@@ -262,6 +269,14 @@ Send chat message to specified player.
 ```player.SendMessage("hi hi text message");```
 
 ![message](https://github.com/user-attachments/assets/366af524-8062-40a6-a976-4f287629ffbd)
+
+### SendPopup(String)
+Send tooltip like message popup.
+
+```player.SendPopup("hi hi text message");```
+
+![popup](https://github.com/user-attachments/assets/9e23ccac-7b5c-4686-8710-039c0a076ef4)
+
 
 ### SetFlag(ActorFlags, Bool)
 Enable (Bool - true) or disable (Bool - false) [ActorFlags](https://github.com/laz1444/DaemonMC/blob/main/DaemonMC/Network/Enumerations/ActorFlags.cs) data for the player.
