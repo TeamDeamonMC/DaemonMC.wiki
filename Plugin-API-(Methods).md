@@ -137,6 +137,15 @@ private void formAction(Player player, string response)
 }
 ```
 
+## Form Buttons
+### Button(string, string(optional));
+Form buttons are components that can be use **only** by [SimpleForm()](https://github.com/laz1444/DaemonMC/wiki/Plugin-API-(Methods)#simpleform) form type.
+This example shows how to have button with texture from your resource pack. If you need picture for button this is recomended approach because loading picture from external link will take more time.
+To load picture from external resources just use picture link like **https://imagesiteabcd.aa/image.png** instead of **"textures/items/apple"**.
+And to have button without picture optional value is not needed.
+
+```new Button("button with pic", "textures/items/apple")```
+
 ## Form Components
 Form components are components that can be used **only** by [CustomForm()](https://github.com/laz1444/DaemonMC/wiki/Plugin-API-(Methods)#customform) form type.
 
