@@ -137,6 +137,8 @@ private void formAction(Player player, string response)
 ```
 
 ## Form Components
+Form components are components that can be used **only** by [CustomForm()](https://github.com/laz1444/DaemonMC/wiki/Plugin-API-(Methods)#customform) form type.
+
 ### Dropdown(string, List<string>, string(optional))
 Dropdown is component which player can use to choose values from dropdown added to CustomForm.
 In this example dropdown title will be **"dropdown test"**, dropdown options are stored in string list: **"option1"** and **"option2"** and **"option1"** is optional value that will show up as default selected value in dropdown.
