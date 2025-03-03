@@ -73,6 +73,8 @@ Spawns entity in specified world.
 ```entity.Spawn(world);```
 
 ## Form
+
+### Custom Form
 CustomForm example with all possible components.
 ```
 var form = new CustomForm();
