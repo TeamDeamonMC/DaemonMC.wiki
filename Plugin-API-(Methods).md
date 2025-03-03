@@ -73,8 +73,38 @@ Spawns entity in specified world.
 ```entity.Spawn(world);```
 
 ## Form
+### ModalForm()
+Modal form is simplest form type. It supports two buttons.
+var form = new ModalForm();
+form.Title = "Form title";
+form.Button1 = "yes";
+form.Button2 = "no";
+player.SendForm(form, formAction);
+In action you will get button title that player clicked on.
+```
+private void formAction(Player player, string response)
+{
+    Log.debug(response); //this can be "yes" or "no"
+}
+```
 
-### Custom Form
+### SimpleForm()
+Simple form can contain multiple buttons.
+```
+var form = new SimpleForm();
+form.Title = "Form title";
+form.Buttons = new List<Button>() { new Button("simple button"), new Button("button with pic", "textures/items/apple"), new Button("button with external pic", "https://imagesiteabcd.aa/image.png") };
+player.SendForm(form, formAction);
+```
+In action you will get data that button title that player clicked on.
+```
+private void formAction(Player player, string response)
+{
+    Log.debug(response); //this can be "simple button", "button with pic" or button with external pic"
+}
+```
+
+### CustomForm()
 CustomForm example with all possible components.
 ```
 var form = new CustomForm();
