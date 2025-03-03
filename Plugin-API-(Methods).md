@@ -143,11 +143,34 @@ In this example dropdown title will be **"dropdown test"**, dropdown options are
 
 ```new Dropdown("dropdown test", new List<string>() { "option1", "option2" }, "option1")```
 
-### Input(string, string, string)
+### Input(string, string, string(optional))
 Input is component that player can use to enter text.
 In this example **"input test"** is title for this component, **"username"** is placeholder and will appear before player click on input that is when input is inactive and **"steve11"** is optional value that will be already typed in this input field.
 
-```new Input("input test", "username", "steve11"(optional))```
+```new Input("input test", "username", "steve11")```
+
+### Label(string)
+Label is simplest component, it's just text component. Simple text will appear in form with this component that is this case is `"label test"`.
+
+```new Label("label test")```
+
+### Slider(string, int, int, int(optional))
+Slider is component that can be used to choose between numeric values using slider.
+In this example **"slider test"** is title for this component, **"0"** is slider minimum value, **10** in this case is maximum value and **2** is optional value that will set slide in specified default value.
+
+```new Slider("slider test", 0, 10, 2)```
+
+### StepSlider(string, List<string>, string(optional))
+StepSlider is something between Slider and Dropdown. Instead of numeric values like with Slider you can choose between string values using StepSlider.
+In this example **"step slider test"** is title for this component, **"value1", "value2", "value3", "value4"** are values that player will be able to slide between and **"value2"** is optional value that will set slider in specified position.
+
+```new StepSlider("step slider test", new List<string>() { "value1", "value2", "value3", "value4" }, "value2")```
+
+### Toggle(string, bool(optional))
+Toggle is simple component that appears as switch in form UI. Player can choose between enable or disable that will be true and false in bool.
+In this case **"toggle test"** is title for this component and **true** is optional value for this toggle to set it enabled or disabled.
+
+```new Toggle("toggle test", true)```
 
 ## Player
 ### ChangeWorld(World, Vector3)
