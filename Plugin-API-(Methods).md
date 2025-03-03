@@ -89,6 +89,7 @@ form.Content.Add(new StepSlider("step slider test", new List<string>() { "value1
 form.Content.Add(new Toggle("toggle test", true));
 player.SendForm(form, formAction);
 ```
+
 ![customform](https://github.com/user-attachments/assets/9379c200-f2c3-4238-9c4f-0327a6ed3ac9)
 
 To access this form values you will need to deserialize received data that in this case is string[]; And now you can access every data field. Data field count is starting from first added component labels including. Example is showing how to access data from this custom form example.
@@ -116,6 +117,7 @@ form.Button1 = "yes";
 form.Button2 = "no";
 player.SendForm(form, formAction);
 ```
+
 ![modalform](https://github.com/user-attachments/assets/9092763b-84e6-4c49-947d-f94059e116b3)
 
 In action you will get button title that player clicked on.
@@ -135,6 +137,7 @@ form.Content = "Form text";
 form.Buttons = new List<Button>() { new Button("simple button"), new Button("button with pic", "textures/items/apple"), new Button("button with external pic", "https://imagesiteabcd.aa/image.png") };
 player.SendForm(form, formAction);
 ```
+
 ![simpleform](https://github.com/user-attachments/assets/2f957347-6e11-4f13-b78f-5e5b0e192ffa)
 
 In action you will get data that button title that player clicked on.
@@ -240,6 +243,7 @@ Change player permission levels.
 Send chat message from specific source.
 
 ```player.SendChatMessage("hi hi text message", "Bot1")```
+
 ![chatmessage](https://github.com/user-attachments/assets/cc5a7fa2-83af-42ae-99f4-4bbe0e2da09e)
 
 ### SendMetadata(Bool)
@@ -256,6 +260,7 @@ Send [LevelEvent](https://github.com/laz1444/DaemonMC/blob/main/DaemonMC/Network
 Send chat message to specified player.
 
 ```player.SendMessage("hi hi text message");```
+
 ![message](https://github.com/user-attachments/assets/366af524-8062-40a6-a976-4f287629ffbd)
 
 ### SetFlag(ActorFlags, Bool)
