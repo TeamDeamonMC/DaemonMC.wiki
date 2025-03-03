@@ -203,6 +203,11 @@ Transfer player to another World.
 
 ```player.ChangeWorld("SkyWars", new Vector3(0, 40, 0)) //"SkyWars" is world name for world found in worlds folder "SkyWars.mcworld"```
 
+### ClearTitle()
+Clear all on-screen titles and popups.
+
+```player.ClearTitle()```
+
 ### Kick(String)
 Disconnect player from the server with message.
 
@@ -222,6 +227,11 @@ Broadcast (Bool - true) or send to only player itself (Bool - false) animation r
 Teleport player to specified location.
 
 ```player.Teleport(new Vector3(10, -20, 15));```
+
+### Transfer(String, ushort)
+Transfter player to other server.
+
+```player.Transfer("mc.cobwebsmp.com", 19132);```
 
 ### Send(Packet)
 Send custom data packet.
@@ -245,6 +255,13 @@ Send chat message from specific source.
 ```player.SendChatMessage("hi hi text message", "Bot1")```
 
 ![chatmessage](https://github.com/user-attachments/assets/cc5a7fa2-83af-42ae-99f4-4bbe0e2da09e)
+
+### SendActionBarTitle(String, int(optional), int(optional), int(optional))
+Send action bar messsage.
+
+```player.SendActionBarTitle("hi hi text message");```
+
+![actionbar](https://github.com/user-attachments/assets/b4bb98d0-b208-4d82-a895-15bd1d295565)
 
 ### SendJukeboxPopup(String)
 Send jukebox like message popup.
@@ -277,6 +294,19 @@ Send tooltip like message popup.
 
 ![popup](https://github.com/user-attachments/assets/9e23ccac-7b5c-4686-8710-039c0a076ef4)
 
+### SendTip(String)
+Send tooltip message.
+
+```player.SendTip("hi hi text message");```
+
+![tip](https://github.com/user-attachments/assets/fceaadae-7a8e-4eb7-a5b9-7777f3f815f9)
+
+### SendTitle(String, String(optional), int(optional), int(optional), int(optional))
+Send title and subtitle messages.
+
+```player.SendTitle("hi hi text message", "more text");```
+
+![title](https://github.com/user-attachments/assets/12b529e1-dddc-45cb-8afd-a9a0dd9814eb)
 
 ### SetFlag(ActorFlags, Bool)
 Enable (Bool - true) or disable (Bool - false) [ActorFlags](https://github.com/laz1444/DaemonMC/blob/main/DaemonMC/Network/Enumerations/ActorFlags.cs) data for the player.
