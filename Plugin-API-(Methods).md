@@ -136,6 +136,18 @@ private void formAction(Player player, string response)
 }
 ```
 
+## Form Components
+### Dropdown(string, List<string>, string(optional))
+Dropdown is component which player can use to choose values from dropdown added to CustomForm.
+In this example dropdown title will be **"dropdown test"**, dropdown options are stored in string list: **"option1"** and **"option2"** and **"option1"** is optional value that will show up as default selected value in dropdown.
+
+```new Dropdown("dropdown test", new List<string>() { "option1", "option2" }, "option1")```
+
+### Input(string, string, string)
+Input is component that player can use to enter text.
+In this example **"input test"** is title for this component, **"username"** is placeholder and will appear before player click on input that is when input is inactive and **"steve11"** is optional value that will be already typed in this input field.
+
+```new Input("input test", "username", "steve11"(optional))```
 
 ## Player
 ### ChangeWorld(World, Vector3)
