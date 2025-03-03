@@ -73,6 +73,36 @@ Spawns entity in specified world.
 ```entity.Spawn(world);```
 
 ## Form
+Forms are way to make UI in the game. Below you can find how to build and send each type of forms. Every form is sent with ```player.SendForm(form, formAction)``` and need to have action void ```void formAction(Player player, string response)``` that will get called when player submitted form.
+
+### CustomForm()
+CustomForm example with all possible components.
+```
+var form = new CustomForm();
+form.Title = "Form title";
+form.Content.Add(new Label("label test"));
+form.Content.Add(new Dropdown("dropdown test", new List<string>() { "option1", "option2" }, "option1"));
+form.Content.Add(new Input("input test", "username", "steve11"));
+form.Content.Add(new Slider("slider test", 0, 10, 2));
+form.Content.Add(new StepSlider("step slider test", new List<string>() { "value1", "value2", "value3", "value4" }, "value2"));
+form.Content.Add(new Toggle("toggle test", true));
+player.SendForm(form, formAction);
+```
+To access this form values you will need to deserialize received data that in this case is string[]; And now you can access every data field. Data field count is starting from first added component labels including. Example is showing how to access data from this custom form example.
+```
+private void formAction(Player player, string response)
+{
+    var data = JsonConvert.DeserializeObject<string[]>(response); //we need to convert data to string array
+
+    Log.debug(data[0]); //first content added so this output is "label test"
+    Log.debug(data[1]); //here we got "option1" or "option2" depens on what was choosen
+    Log.debug(data[2]); //"steve11" or anything that was typed in
+    Log.debug(data[3]); //"1" to "10" - slider value
+    Log.debug(data[4]); // "value1" to "value4" - value where slider was set on
+    Log.debug(data[5]); //"true" or "false"
+}
+```
+
 ### ModalForm()
 Modal form is simplest form type. It supports two buttons.
 ```
@@ -103,34 +133,6 @@ In action you will get data that button title that player clicked on.
 private void formAction(Player player, string response)
 {
     Log.debug(response); //this can be "simple button", "button with pic" or button with external pic"
-}
-```
-
-### CustomForm()
-CustomForm example with all possible components.
-```
-var form = new CustomForm();
-form.Title = "Form title";
-form.Content.Add(new Label("label test"));
-form.Content.Add(new Dropdown("dropdown test", new List<string>() { "option1", "option2" }, "option1"));
-form.Content.Add(new Input("input test", "username", "steve11"));
-form.Content.Add(new Slider("slider test", 0, 10, 2));
-form.Content.Add(new StepSlider("step slider test", new List<string>() { "value1", "value2", "value3", "value4" }, "value2"));
-form.Content.Add(new Toggle("toggle test", true));
-player.SendForm(form, formAction);
-```
-To access this form values you will need to deserialize received data that in this case is string[]; And now you can access every data field. Data field count is starting from first added component labels including. Example is showing how to access data from this custom form example.
-```
-private void formAction(Player player, string response)
-{
-    var data = JsonConvert.DeserializeObject<string[]>(response); //we need to convert data to string array
-
-    Log.debug(data[0]); //first content added so this output is "label test"
-    Log.debug(data[1]); //here we got "option1" or "option2" depens on what was choosen
-    Log.debug(data[2]); //"steve11" or anything that was typed in
-    Log.debug(data[3]); //"1" to "10" - slider value
-    Log.debug(data[4]); // "value1" to "value4" - value where slider was set on
-    Log.debug(data[5]); //"true" or "false"
 }
 ```
 
