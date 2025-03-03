@@ -77,6 +77,7 @@ Forms are way to make UI in the game. Below you can find how to build and send e
 
 ### CustomForm()
 CustomForm example with all possible components.
+More about component use you can find in [Form Components](https://github.com/laz1444/DaemonMC/wiki/Plugin-API-(Methods)#form-components) selection
 ```
 var form = new CustomForm();
 form.Title = "Form title";
