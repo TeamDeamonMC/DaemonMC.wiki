@@ -89,6 +89,8 @@ form.Content.Add(new StepSlider("step slider test", new List<string>() { "value1
 form.Content.Add(new Toggle("toggle test", true));
 player.SendForm(form, formAction);
 ```
+![customform](https://github.com/user-attachments/assets/9379c200-f2c3-4238-9c4f-0327a6ed3ac9)
+
 To access this form values you will need to deserialize received data that in this case is string[]; And now you can access every data field. Data field count is starting from first added component labels including. Example is showing how to access data from this custom form example.
 ```
 private void formAction(Player player, string response)
@@ -109,10 +111,13 @@ Modal form is simplest form type. It supports two buttons.
 ```
 var form = new ModalForm();
 form.Title = "Form title";
+form.Content = "Form text";
 form.Button1 = "yes";
 form.Button2 = "no";
 player.SendForm(form, formAction);
 ```
+![modalform](https://github.com/user-attachments/assets/9092763b-84e6-4c49-947d-f94059e116b3)
+
 In action you will get button title that player clicked on.
 ```
 private void formAction(Player player, string response)
@@ -126,9 +131,12 @@ Simple form can contain multiple buttons.
 ```
 var form = new SimpleForm();
 form.Title = "Form title";
+form.Content = "Form text";
 form.Buttons = new List<Button>() { new Button("simple button"), new Button("button with pic", "textures/items/apple"), new Button("button with external pic", "https://imagesiteabcd.aa/image.png") };
 player.SendForm(form, formAction);
 ```
+![simpleform](https://github.com/user-attachments/assets/2f957347-6e11-4f13-b78f-5e5b0e192ffa)
+
 In action you will get data that button title that player clicked on.
 ```
 private void formAction(Player player, string response)
