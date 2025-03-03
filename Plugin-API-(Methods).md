@@ -75,11 +75,13 @@ Spawns entity in specified world.
 ## Form
 ### ModalForm()
 Modal form is simplest form type. It supports two buttons.
+```
 var form = new ModalForm();
 form.Title = "Form title";
 form.Button1 = "yes";
 form.Button2 = "no";
 player.SendForm(form, formAction);
+```
 In action you will get button title that player clicked on.
 ```
 private void formAction(Player player, string response)
