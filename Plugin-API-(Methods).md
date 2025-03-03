@@ -236,6 +236,12 @@ Change player permission levels.
 
 ```player.SendAbilities(3, 0) //playerPermissions, commandPermissions```
 
+### SendChatMessage(string, string)
+Send chat message from specific source.
+
+```player.SendChatMessage("hi hi text message", "Bot1")```
+![chatmessage](https://github.com/user-attachments/assets/cc5a7fa2-83af-42ae-99f4-4bbe0e2da09e)
+
 ### SendMetadata(Bool)
 Send to player itself (Bool - false) or broadcast (Bool - true) to every player this player updated metadata values.
 
@@ -249,7 +255,8 @@ Send [LevelEvent](https://github.com/laz1444/DaemonMC/blob/main/DaemonMC/Network
 ### SendMessage(String)
 Send chat message to specified player.
 
-```player.SendMessage("This will appear in player's chat");```
+```player.SendMessage("hi hi text message");```
+![message](https://github.com/user-attachments/assets/366af524-8062-40a6-a976-4f287629ffbd)
 
 ### SetFlag(ActorFlags, Bool)
 Enable (Bool - true) or disable (Bool - false) [ActorFlags](https://github.com/laz1444/DaemonMC/blob/main/DaemonMC/Network/Enumerations/ActorFlags.cs) data for the player.
