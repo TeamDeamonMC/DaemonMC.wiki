@@ -389,14 +389,14 @@ Send block update to all players in this World using player position coordinate 
 ### SendChatMessage(string, string)
 Send chat message from specific source.
 
-```player.SendChatMessage("hi hi text message", "Bot1")```
+```world.SendChatMessage("hi hi text message", "Bot1")```
 
 ![chatmessage](https://github.com/user-attachments/assets/cc5a7fa2-83af-42ae-99f4-4bbe0e2da09e)
 
 ### SendJukeboxPopup(String)
 Send jukebox like message popup.
 
-``` player.SendJukeboxPopup("hi hi text message");```
+``` world.SendJukeboxPopup("hi hi text message");```
 
 ![jukeboxpopup](https://github.com/user-attachments/assets/2df46bae-803c-434f-96cb-0717091ccbcd)
 
