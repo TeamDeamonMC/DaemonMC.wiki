@@ -25,7 +25,7 @@ namespace testPlugin
             Console.WriteLine("Test Plugin unloaded!");
         }
 
-        public override void OnPlayerJoin(Player player)
+        public override void OnPlayerJoined(Player player)
         {
             Console.WriteLine($"Player {player.Username} joined");
         }
