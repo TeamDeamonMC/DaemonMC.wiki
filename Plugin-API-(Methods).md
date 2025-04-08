@@ -30,7 +30,6 @@ Unregister built-in or other registered commands that you don't need.
 ```CommandManager.Unregister("about")```
 
 ## Entity
-Entity spawn example.
 All entity variants can be found here [VanillaEntities](https://github.com/laz1444/DaemonMC/tree/main/DaemonMC/Entities/VanillaEntities) except ```CustomEntity()``` but its usage is same.
 Possible ActorProperties values can be found here [bedrock-samples](https://github.com/Mojang/bedrock-samples/tree/main/behavior_pack/entities) by looking at "properties" values. For example from [bedrock-samples](https://github.com/Mojang/bedrock-samples/tree/main/behavior_pack/entities)
 
@@ -57,6 +56,8 @@ We can create
 ```
 ActorProperties.RegisterProperty("minecraft:pig", new ActorProperty(new string[] { "temperate", "warm", "cold" }, "minecraft:climate_variant"));
 ```
+
+Entity spawn example.
 
 ```
 public override void OnLoad()
