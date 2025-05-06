@@ -305,7 +305,7 @@ Broadcast (Bool - true) or send to only player itself (Bool - false) animation r
 ```player.PlayAnimation("CustomSpawnAnimation")```
 
 ### RemoveEffect(Effect)
-Remove effect from player that have been added using ```AddEffect``` and it's duration is not ended.
+Remove effect from player that have been added using [AddEffect(Effect, int(optional), bool(optional)))](https://github.com/laz1444/DaemonMC/wiki/Plugin-API-(Methods)#addeffecteffect-intoptional-booloptional) and it's duration is not ended.
 
 ### Send(Packet)
 Send custom data packet.
