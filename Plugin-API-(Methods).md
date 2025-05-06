@@ -279,9 +279,6 @@ This example will apply Fire Resistance effect for 200 ticks or 10 seconds. Play
 
 ```player.AddEffect(Effects.FireResistance, 200)```
 
-### RemoveEffect(Effect)
-Remove effect from player that have been added using ```AddEffect``` and it's duration is not ended.
-
 ### ChangeWorld(World, Vector3)
 Transfer player to another World.
 
@@ -307,15 +304,8 @@ Broadcast (Bool - true) or send to only player itself (Bool - false) animation r
 
 ```player.PlayAnimation("CustomSpawnAnimation")```
 
-### Teleport(Vector3)
-Teleport player to specified location.
-
-```player.Teleport(new Vector3(10, -20, 15));```
-
-### Transfer(String, ushort)
-Transfter player to other server.
-
-```player.Transfer("mc.cobwebsmp.com", 19132);```
+### RemoveEffect(Effect)
+Remove effect from player that have been added using ```AddEffect``` and it's duration is not ended.
 
 ### Send(Packet)
 Send custom data packet.
@@ -406,6 +396,16 @@ Change player display name that other players can see.
 Set custom player permissions using [PermissionSet](https://github.com/laz1444/DaemonMC/blob/e36cd5715e9782e6fa41adc1b23315c13beb5d32/DaemonMC/Utils/Game/AbilitiesData.cs#L23) values.
 
 ```player.SetPermissions(new PermissionSet() { Build = true, Mine = false, AttackMobs = true });```
+
+### Teleport(Vector3)
+Teleport player to specified location.
+
+```player.Teleport(new Vector3(10, -20, 15));```
+
+### Transfer(String, ushort)
+Transfter player to other server.
+
+```player.Transfer("mc.cobwebsmp.com", 19132);```
 
 ## ResourcePackManager
 ### RegisterAnimation(string, string, string, string(optional))
