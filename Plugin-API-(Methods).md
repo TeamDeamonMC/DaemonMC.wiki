@@ -268,7 +268,7 @@ This example is showing how to put item in player's inventorys 2nd slot that is 
 ```Inventory.Set(0, 1, new Items.VanillaItems.DiamondLeggings());```
 
 ### Send(int, int, Item);
-Difference between ```Set`` and ```Send``` is that Send wont save item in player's inventory but just send it for visual effects.
+Similar to ```set``` but difference between ```Set``` and ```Send``` is that Send wont save item in player's inventory but just send it for visual effects.
 
 ```Inventory.Send(0, 1, new Items.VanillaItems.DiamondLeggings());```
 
