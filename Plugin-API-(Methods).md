@@ -237,7 +237,7 @@ In this case **"toggle test"** is title for this component and **true** is optio
 ## Inventory
 Inventory is used to store Player items. It is accessible using ```Player.Inventory```
 ### GetHand()
-This function will return ```Item``` that player is holding in his hand or ```Air`` if player is not holding any item.
+This function will return ```Item``` that player is holding in his hand or ```Air``` if player is not holding any item.
 
 ```Log.debug(inventory.GetHand()) //[DEBUG] IronSword```
 
