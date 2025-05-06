@@ -273,6 +273,15 @@ Similar to ```set``` but difference between ```Set``` and ```Send``` is that Sen
 ```Inventory.Send(0, 1, new Items.VanillaItems.DiamondLeggings());```
 
 ## Player
+### AddEffect(Effect, int(optional), bool(optional)))
+Apply effect to player. First variable is ```Effect``` All possible effect values can be found here [Effects.cs](https://github.com/laz1444/DaemonMC/blob/main/DaemonMC/Network/Enumerations/Effects.cs), second variable is optional effect duration in ticks variable. Default value is ```-1``` that will apply for infinite time, last variable is bool that to show or hide effect particles. ```true``` to show particles, ```false``` to hide. Default value is ```true```
+This example will apply Fire Resistance effect for 200 ticks or 10 seconds. Player can have multiple different effects at the same time.
+
+```player.AddEffect(Effects.FireResistance, 200)```
+
+### RemoveEffect(Effect)
+Remove effect from player that have been added using ```AddEffect``` and it's duration is not ended.
+
 ### ChangeWorld(World, Vector3)
 Transfer player to another World.
 
