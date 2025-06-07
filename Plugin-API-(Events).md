@@ -103,3 +103,19 @@ public override void OnPlayerMove(PlayerMoveEvent ev)
     player.SendBlock(new DiamondBlock(), player.Position - new Vector3(0, -3, 0)); //player position - player height
 }
 ```
+
+## OnPlayerSkinChanged(PlayerSkinChangedEvent)
+```PlayerSkinChangedEvent``` supprots ```GetPlayer()```, ```GetSkin()```, ```ev.Cancel()``` (to prevent player from changing skins)
+
+This event is called when player is trying to change their skin. Example below is showing how to prevent player from chaning his skin if skin is not trusted from Minecraft marketplace.
+
+```
+public override void OnPlayerSkinChanged(PlayerSkinChangedEvent ev)
+{
+    var skin = ev.GetSkin();
+    if (!skin.PremiumSkin)
+    {
+        ev.Cancel();
+    }
+}
+```
