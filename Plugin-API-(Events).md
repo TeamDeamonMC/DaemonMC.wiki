@@ -19,6 +19,7 @@ public override void OnUnload()
 ## OnPacketReceived(PacketEvent)
 This event is called when server receive packet. This example is showing how to read what player said from text packet.
 ```PacketEvent``` supports ```GetPlayer()```, ```GetEndPoint()```, ``` GetPacket()```, ```ev.Cancel()```
+
 ```
 public override void OnPacketReceived(PacketEvent ev)
 {
@@ -49,6 +50,7 @@ public override void OnPacketReceived(PacketEvent ev)
 ```
 ## OnPacketSent(PacketEvent)
 ```PacketEvent``` supports ```GetPlayer()```, ```GetEndPoint()```, ``` GetPacket()```, ```ev.Cancel()```
+
 This event is called when server sends packet to player. It's working similar like [OnPacketReceived()](https://github.com/laz1444/DaemonMC/wiki/Plugin-API-(Tutorials)#onpacketreceived) but you can work with processed packets by server just before they are going to be sent.
 
 Example below is showing how this can be used to add senders username to chat message.
@@ -65,6 +67,7 @@ Example below is showing how this can be used to add senders username to chat me
 
 ## OnPlayerJoined(PlayerJoinedEvent)
 ```PlayerJoinedEvent``` supports ```GetPlayer()```
+
 This event is called when player joined the server.
 This example is showing how to teleport player to specific location like worlds spawn.
 ```
@@ -77,6 +80,7 @@ public override void OnPlayerJoined(PlayerJoinedEvent ev)
 ## OnPlayerLeaved(PlayerLeavedEvent)
 This event is called when player leaved the server.
 ```PlayerLeavedEvent``` supports ```GetPlayer()```
+
 Example shows how to send leave message to online players.
 ```
 public override void OnPlayerLeaved(PlayerLeavedEvent ev)
@@ -88,6 +92,7 @@ public override void OnPlayerLeaved(PlayerLeavedEvent ev)
 ## OnPlayerMove(PlayerMoveEvent)
 This event is called every time when player moves, change head rotation. Example shows how to use this to make auto bridge - place block under player.
 ```PlayerMoveEvent``` supports ```GetPlayer()```, ```ev.Cancel()``` (to prevent player from moving)
+
 ```
 public override void OnPlayerMove(PlayerMoveEvent ev)
 {
