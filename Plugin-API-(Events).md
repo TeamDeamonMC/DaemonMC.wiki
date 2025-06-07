@@ -56,14 +56,14 @@ This event is called when server sends packet to player. It's working similar li
 
 Example below is showing how this can be used to add senders username to chat message.
 ```
-        public override void OnPacketSent(PacketEvent ev)
-        {
-            if (ev.GetPacket() is TextMessage textMessage)
-            {
-                textMessage.Message = $"{textMessage.Username} said {textMessage.Message}"; //let's edit TextMessage packet
-                textMessage.Username = "";
-            }
-        }
+public override void OnPacketSent(PacketEvent ev)
+{
+    if (ev.GetPacket() is TextMessage textMessage)
+    {
+        textMessage.Message = $"{textMessage.Username} said {textMessage.Message}"; //let's edit TextMessage packet
+        textMessage.Username = "";
+    }
+}
 ```
 
 ## OnPlayerJoined(PlayerJoinedEvent)
