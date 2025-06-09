@@ -17,7 +17,7 @@ public override void OnUnload()
 ```
 
 ## OnPacketReceived(PacketEvent)
-```PacketEvent``` supports ```GetPlayer()```, ```GetEndPoint()```, ``` GetPacket()```, ```ev.Cancel()```
+```PacketEvent``` supports ```GetPlayer()```, ```GetEndPoint()```, ``` GetPacket()```, ```Cancel()```
 
 This event is called when server receive packet. This example is showing how to read what player said from text packet.
 
@@ -50,7 +50,7 @@ public override void OnPacketReceived(PacketEvent ev)
 }
 ```
 ## OnPacketSent(PacketEvent)
-```PacketEvent``` supports ```GetPlayer()```, ```GetEndPoint()```, ``` GetPacket()```, ```ev.Cancel()```
+```PacketEvent``` supports ```GetPlayer()```, ```GetEndPoint()```, ``` GetPacket()```, ```Cancel()```
 
 This event is called when server sends packet to player. It's working similar like [OnPacketReceived()](https://github.com/laz1444/DaemonMC/wiki/Plugin-API-(Tutorials)#onpacketreceived) but you can work with processed packets by server just before they are going to be sent.
 
@@ -91,7 +91,7 @@ public override void OnPlayerLeaved(PlayerLeavedEvent ev)
 ```
 
 ## OnPlayerMove(PlayerMoveEvent)
-```PlayerMoveEvent``` supports ```GetPlayer()```, ```ev.Cancel()``` (to prevent player from moving)
+```PlayerMoveEvent``` supports ```GetPlayer()```, ```Cancel()``` (to prevent player from moving)
 
 This event is called every time when player moves, change head rotation. Example shows how to use this to make auto bridge - place block under player.
 
@@ -105,7 +105,7 @@ public override void OnPlayerMove(PlayerMoveEvent ev)
 ```
 
 ## OnPlayerSkinChanged(PlayerSkinChangedEvent)
-```PlayerSkinChangedEvent``` supprots ```GetPlayer()```, ```GetSkin()```, ```ev.Cancel()``` (to prevent player from changing skins)
+```PlayerSkinChangedEvent``` supprots ```GetPlayer()```, ```GetSkin()```, ```Cancel()``` (to prevent player from changing skins)
 
 This event is called when player is trying to change their skin. Example below is showing how to prevent player from chaning his skin if skin is not trusted from Minecraft marketplace.
 
