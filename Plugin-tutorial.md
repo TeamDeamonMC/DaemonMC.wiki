@@ -9,7 +9,7 @@ Now you should be able to use DaemonMC plugin API.
 This is simple example plugin showing plugin OnLoad, OnUnload and OnPlayerJoin events:
 ```
 using DaemonMC;
-using DaemonMC.Plugin.Plugin;
+using DaemonMC.Plugin;
 
 namespace testPlugin
 {
