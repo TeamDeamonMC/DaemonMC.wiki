@@ -13,6 +13,7 @@ using DaemonMC.Plugin;
 
 namespace testPlugin
 {
+    [PluginInfo("TestPlugin", "1.0.0")]
     public class test : Plugin
     {
         public override void OnLoad()
