@@ -52,7 +52,7 @@ public override void OnPacketReceived(PacketEvent ev)
 ## OnPacketSent(PacketEvent)
 ```PacketEvent``` supports ```GetPlayer()```, ```GetEndPoint()```, ``` GetPacket()```, ```Cancel()```
 
-This event is called when server sends packet to player. It's working similar like [OnPacketReceived()](https://github.com/laz1444/DaemonMC/wiki/Plugin-API-(Tutorials)#onpacketreceived) but you can work with processed packets by server just before they are going to be sent.
+This event is called when server sends packet to player. It's working similar like [OnPacketReceived()](https://github.com/TeamDeamonMC/DaemonMC/wiki/Plugin-API-(Tutorials)#onpacketreceived) but you can work with processed packets by server just before they are going to be sent.
 
 Example below is showing how this can be used to add senders username to chat message.
 ```
