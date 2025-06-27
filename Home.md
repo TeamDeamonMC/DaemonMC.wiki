@@ -42,7 +42,7 @@ Leave debug mode and return to default command environment.
 
 ```/exit```
 ### actorflags
-Send specific [ActorFlags](https://github.com/laz1444/DaemonMC/blob/main/DaemonMC/Network/Enumerations/ActorFlags.cs) value to entity or player.
+Send specific [ActorFlags](https://github.com/TeamDeamonMC/DaemonMC/blob/main/DaemonMC/Network/Enumerations/ActorFlags.cs) value to entity or player.
 
 ```/actorflags <EntityID (long)> <ActorFlags (int)>```
 ### pklog
