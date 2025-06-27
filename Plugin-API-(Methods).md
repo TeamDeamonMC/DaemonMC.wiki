@@ -1,6 +1,6 @@
 This page includes all API methods supported by DaemonMC.
 
-Check this page to learn how to use events: [Events](https://github.com/laz1444/DaemonMC/wiki/Plugin-API-(Events)#events)
+Check this page to learn how to use events: [Events](https://github.com/TeamDeamonMC/DaemonMC/wiki/Plugin-API-(Events)#events)
 
 ## CommandManager
 ### Register(Command, Action<Player>)
@@ -30,7 +30,7 @@ Unregister built-in or other registered commands that you don't need.
 ```CommandManager.Unregister("about")```
 
 ## Entity
-All entity variants can be found here [VanillaEntities](https://github.com/laz1444/DaemonMC/tree/main/DaemonMC/Entities/VanillaEntities) except ```CustomEntity()``` but its usage is same.
+All entity variants can be found here [VanillaEntities](https://github.com/TeamDeamonMC/DaemonMC/tree/main/DaemonMC/Entities/VanillaEntities) except ```CustomEntity()``` but its usage is same.
 Possible ActorProperties values can be found here [bedrock-samples](https://github.com/Mojang/bedrock-samples/tree/main/behavior_pack/entities) by looking at "properties" values. For example from [bedrock-samples](https://github.com/Mojang/bedrock-samples/tree/main/behavior_pack/entities)
 
 ```
@@ -86,16 +86,16 @@ Move entity to specified location.
 ```entity.MoveTo(new Vector3(10, -20, 15))```
 
 ### Properties.UpdateEntry(int, int/float);
-Update entities properties registered by ActorProperties.RegisterProperty. Read more about how to use properties in [Entity](https://github.com/laz1444/DaemonMC/wiki/Plugin-API-(Methods)#entity) tab.
+Update entities properties registered by ActorProperties.RegisterProperty. Read more about how to use properties in [Entity](https://github.com/TeamDeamonMC/DaemonMC/wiki/Plugin-API-(Methods)#entity) tab.
 ```Properties.UpdateEntry(0, 2);```
 
 ### PlayAnimation(string, long(optional))
-Broadcast (long = (default -1)) or send to only one player (long - player.EntityID) entity animation registered by ResourcePackManager [RegisterAnimation](https://github.com/laz1444/DaemonMC/wiki/Plugin-API-(Methods)#registeranimationstring-string-string-stringoptional).
+Broadcast (long = (default -1)) or send to only one player (long - player.EntityID) entity animation registered by ResourcePackManager [RegisterAnimation](https://github.com/TeamDeamonMC/DaemonMC/wiki/Plugin-API-(Methods)#registeranimationstring-string-string-stringoptional).
 
 ```entity.PlayAnimation("CustomSpawnAnimation")```
 
 ### SetFlag(ActorFlags, Bool)
-Enable (Bool - true) or disable (Bool - false) [ActorFlags](https://github.com/laz1444/DaemonMC/blob/main/DaemonMC/Network/Enumerations/ActorFlags.cs) data for the entity.
+Enable (Bool - true) or disable (Bool - false) [ActorFlags](https://github.com/TeamDeamonMC/DaemonMC/blob/main/DaemonMC/Network/Enumerations/ActorFlags.cs) data for the entity.
 
 ```entity.SetFlag(ActorFlags.ONFIRE, true);```
 
@@ -114,7 +114,7 @@ Forms are way to make UI in the game. Below you can find how to build and send e
 
 ### CustomForm()
 CustomForm example with all possible components.
-More information about components usage and features you can find in [Form Components](https://github.com/laz1444/DaemonMC/wiki/Plugin-API-(Methods)#form-components) selection
+More information about components usage and features you can find in [Form Components](https://github.com/TeamDeamonMC/DaemonMC/wiki/Plugin-API-(Methods)#form-components) selection
 ```
 var form = new CustomForm();
 form.Title = "Form title";
@@ -187,7 +187,7 @@ private void formAction(Player player, string response)
 
 ## Form Buttons
 ### Button(string, string(optional));
-Form buttons are components that can be use **only** by [SimpleForm()](https://github.com/laz1444/DaemonMC/wiki/Plugin-API-(Methods)#simpleform) form type.
+Form buttons are components that can be use **only** by [SimpleForm()](https://github.com/TeamDeamonMC/DaemonMC/wiki/Plugin-API-(Methods)#simpleform) form type.
 
 This example shows how to have button with texture from your resource pack. If you need picture for button this is recomended approach because loading picture from external link will take more time.
 
@@ -197,7 +197,7 @@ And to have button without picture optional value is not needed.
 ```new Button("button with pic", "textures/items/apple")```
 
 ## Form Components
-Form components are components that can be used **only** by [CustomForm()](https://github.com/laz1444/DaemonMC/wiki/Plugin-API-(Methods)#customform) form type.
+Form components are components that can be used **only** by [CustomForm()](https://github.com/TeamDeamonMC/DaemonMC/wiki/Plugin-API-(Methods)#customform) form type.
 
 ### Dropdown(string, List<string>, string(optional))
 Dropdown is component which player can use to choose values from dropdown added to CustomForm.
@@ -274,7 +274,7 @@ Similar to ```set``` but difference between ```Set``` and ```Send``` is that Sen
 
 ## Player
 ### AddEffect(Effect, int(optional), bool(optional)))
-Apply effect to player. First variable is ```Effect``` All possible effect values can be found here [Effects.cs](https://github.com/laz1444/DaemonMC/blob/main/DaemonMC/Network/Enumerations/Effects.cs), second variable is optional effect duration in ticks variable. Default value is ```-1``` that will apply for infinite time, last variable is bool that to show or hide effect particles. ```true``` to show particles, ```false``` to hide. Default value is ```true```
+Apply effect to player. First variable is ```Effect``` All possible effect values can be found here [Effects.cs](https://github.com/TeamDeamonMC/DaemonMC/blob/main/DaemonMC/Network/Enumerations/Effects.cs), second variable is optional effect duration in ticks variable. Default value is ```-1``` that will apply for infinite time, last variable is bool that to show or hide effect particles. ```true``` to show particles, ```false``` to hide. Default value is ```true```
 This example will apply Fire Resistance effect for 200 ticks or 10 seconds. Player can have multiple different effects at the same time.
 
 ```player.AddEffect(Effects.FireResistance, 200)```
@@ -295,17 +295,17 @@ Disconnect player from the server with message.
 ```player.Kick("You have been kicked");```
 
 ### MoveTo(Vector3)
-Move player to specified location. (For longer distances use [Teleport(Vector3)](https://github.com/laz1444/DaemonMC/wiki/Plugin-API-(Methods)#teleportvector3))
+Move player to specified location. (For longer distances use [Teleport(Vector3)](https://github.com/TeamDeamonMC/DaemonMC/wiki/Plugin-API-(Methods)#teleportvector3))
 
 ```player.MoveTo(new Vector3(10, -20, 15))```
 
 ### PlayAnimation(string, bool(optional))
-Broadcast (Bool - true) or send to only player itself (Bool - false) animation registered by ResourcePackManager [RegisterAnimation](https://github.com/laz1444/DaemonMC/wiki/Plugin-API-(Methods)#registeranimationstring-string-string-stringoptional).
+Broadcast (Bool - true) or send to only player itself (Bool - false) animation registered by ResourcePackManager [RegisterAnimation](https://github.com/TeamDeamonMC/DaemonMC/wiki/Plugin-API-(Methods)#registeranimationstring-string-string-stringoptional).
 
 ```player.PlayAnimation("CustomSpawnAnimation")```
 
 ### RemoveEffect(Effect)
-Remove effect from player that have been added using [AddEffect(Effect, int(optional), bool(optional)))](https://github.com/laz1444/DaemonMC/wiki/Plugin-API-(Methods)#addeffecteffect-intoptional-booloptional) and it's duration is not ended.
+Remove effect from player that have been added using [AddEffect(Effect, int(optional), bool(optional)))](https://github.com/TeamDeamonMC/DaemonMC/wiki/Plugin-API-(Methods)#addeffecteffect-intoptional-booloptional) and it's duration is not ended.
 
 ### Send(Packet)
 Send custom data packet.
@@ -345,7 +345,7 @@ Send jukebox like message popup.
 ![jukeboxpopup](https://github.com/user-attachments/assets/2df46bae-803c-434f-96cb-0717091ccbcd)
 
 ### SendLevelEvent(Vector3, LevelEvents, int(optional))
-Send [LevelEvent](https://github.com/laz1444/DaemonMC/blob/main/DaemonMC/Network/Enumerations/LevelEvent.cs) to specified player.
+Send [LevelEvent](https://github.com/TeamDeamonMC/DaemonMC/blob/main/DaemonMC/Network/Enumerations/LevelEvent.cs) to specified player.
 
 ```player.SendLevelEvent(new Vector3(10, -50, 20), LevelEvents.ParticlesEvaporate);```
 
@@ -383,7 +383,7 @@ Send title and subtitle messages.
 ![title](https://github.com/user-attachments/assets/12b529e1-dddc-45cb-8afd-a9a0dd9814eb)
 
 ### SetFlag(ActorFlags, Bool)
-Enable (Bool - true) or disable (Bool - false) [ActorFlags](https://github.com/laz1444/DaemonMC/blob/main/DaemonMC/Network/Enumerations/ActorFlags.cs) data for the player.
+Enable (Bool - true) or disable (Bool - false) [ActorFlags](https://github.com/TeamDeamonMC/DaemonMC/blob/main/DaemonMC/Network/Enumerations/ActorFlags.cs) data for the player.
 
 ```player.SetFlag(ActorFlags.ONFIRE, true);```
 
@@ -393,7 +393,7 @@ Change player display name that other players can see.
 ```player.SetNameTag($"Mod {player.username}")```
 
 ### SetPermissions(PermissionSet)
-Set custom player permissions using [PermissionSet](https://github.com/laz1444/DaemonMC/blob/e36cd5715e9782e6fa41adc1b23315c13beb5d32/DaemonMC/Utils/Game/AbilitiesData.cs#L23) values.
+Set custom player permissions using [PermissionSet](https://github.com/TeamDeamonMC/DaemonMC/blob/e36cd5715e9782e6fa41adc1b23315c13beb5d32/DaemonMC/Utils/Game/AbilitiesData.cs#L23) values.
 
 ```player.SetPermissions(new PermissionSet() { Build = true, Mine = false, AttackMobs = true });```
 
@@ -485,7 +485,7 @@ Send jukebox like message popup.
 ![jukeboxpopup](https://github.com/user-attachments/assets/2df46bae-803c-434f-96cb-0717091ccbcd)
 
 ### SendLevelEvent(Vector3, LevelEvents, int(optional))
-Send [LevelEvent](https://github.com/laz1444/DaemonMC/blob/main/DaemonMC/Network/Enumerations/LevelEvent.cs) to all players in this World.
+Send [LevelEvent](https://github.com/TeamDeamonMC/DaemonMC/blob/main/DaemonMC/Network/Enumerations/LevelEvent.cs) to all players in this World.
 
 ```world.SendLevelEvent(new Vector3(x, y, z), LevelEvents.ParticlesEvaporate);```
 
