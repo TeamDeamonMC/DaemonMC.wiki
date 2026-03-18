@@ -129,6 +129,27 @@ public override void OnPlayerAttackedPlayer(PlayerAttackedPlayerEvent ev)
     Console.WriteLine($"{attacker.Username} hit {victim.Username}");
 
     //custom PvP logic for player damage, health etc.
+    var handSlot = attacker.Inventory.HandSlot; //get slot that player is currently holding
+    var item = attacker.Inventory.Inventory[handSlot]; //get real item that player is holding.
+
+    if (item is WoodenSword)
+    {
+        //do some damage
+    }
+    else if (item is IronSword)
+    {
+        //do more damage
+    }
+    else if (item is NetheriteSword)
+    {
+        //do a lot more damage
+        //you can also check item.Data for enchantments if you added some using your custom logic because server doesn't have builtin logic for enchantments
+        //and do even more damage or set victim on fire etc.
+    }
+    else
+    {
+        //player is holding something else or nothing, do a little damage
+    }
 }
 ```
 
