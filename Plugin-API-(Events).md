@@ -191,7 +191,7 @@ public override void OnPlayerMove(PlayerMoveEvent ev)
 }
 ```
 
-## OnPlayerSkinChanged(PlayerSentMessageEvent)
+## OnPlayerSentMessage(PlayerSentMessageEvent)
 ```PlayerSentMessageEvent``` supprots ```GetPlayer()```, ```GetUncensoredMessage()```, ```GetCensoredMessage()```
 
 This event is called when player is sending chat messages.
