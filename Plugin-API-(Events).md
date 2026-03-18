@@ -7,6 +7,15 @@ public override void OnLoad()
 }
 ```
 
+## OnUnload()
+This event is called one time at server shutdown.
+```
+public override void OnUnload()
+{
+    Console.WriteLine("Plugin unloaded");
+}
+```
+
 ## OnReload()
 This event is when plugin is reloaded (replaced, modified, renamed, added into Plugins folder). To use this feature plugin need to have ``HotReload`` flag after ```PluginClass : Plugin``` like this ```Public class PluginClass : Plugin, HotReload``` - Now server will load and reload this plugin in runtime.
 
