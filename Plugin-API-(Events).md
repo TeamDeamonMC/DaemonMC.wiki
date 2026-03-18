@@ -191,6 +191,22 @@ public override void OnPlayerMove(PlayerMoveEvent ev)
 }
 ```
 
+## OnPlayerSkinChanged(PlayerSentMessageEvent)
+```PlayerSentMessageEvent``` supprots ```GetPlayer()```, ```GetUncensoredMessage()```, ```GetCensoredMessage()```
+
+This event is called when player is sending chat messages.
+
+```
+public override void OnPlayerSentMessage(PlayerSentMessageEvent ev)
+{
+    var player = ev.GetPlayer();
+    var uncensoredMessage = ev.GetUncensoredMessage(); //message without ****
+    var censoredMessage = ev.GetCensoredMessage(); //message with ****
+
+    Console.WriteLine($"{player.Username} said {censoredMessage}. Raw message {uncensoredMessage}");
+}
+```
+
 ## OnPlayerSkinChanged(PlayerSkinChangedEvent)
 ```PlayerSkinChangedEvent``` supprots ```GetPlayer()```, ```GetSkin()```, ```Cancel()``` (to prevent player from changing skins)
 
