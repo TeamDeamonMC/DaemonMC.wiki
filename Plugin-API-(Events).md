@@ -192,7 +192,7 @@ public override void OnPlayerMove(PlayerMoveEvent ev)
 ```
 
 ## OnPlayerSentMessage(PlayerSentMessageEvent)
-```PlayerSentMessageEvent``` supprots ```GetPlayer()```, ```GetUncensoredMessage()```, ```GetCensoredMessage()```
+```PlayerSentMessageEvent``` supprots ```GetPlayer()```, ```GetUncensoredMessage()```, ```GetCensoredMessage()```, ```Cancel()```
 
 This event is called when player is sending chat messages.
 
@@ -200,10 +200,11 @@ This event is called when player is sending chat messages.
 public override void OnPlayerSentMessage(PlayerSentMessageEvent ev)
 {
     var player = ev.GetPlayer();
-    var uncensoredMessage = ev.GetUncensoredMessage(); //message without ****
-    var censoredMessage = ev.GetCensoredMessage(); //message with ****
+    var uncensoredMessage = ev.GetUncensoredMessage();
 
-    Console.WriteLine($"{player.Username} said {censoredMessage}. Raw message {uncensoredMessage}");
+    Console.WriteLine($"{player.Username} said {censoredMessage}");
+
+    //here you can also check if player was using bad language and do ev.Cancel() to prevent players from receiving this message in public server's chat.
 }
 ```
 
