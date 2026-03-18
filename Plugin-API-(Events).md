@@ -7,12 +7,16 @@ public override void OnLoad()
 }
 ```
 
-## OnUnload()
-This event is called one time at server shutdown.
+## OnReload()
+This event is when plugin is reloaded (replaced, modified, renamed, added into Plugins folder). To use this feature plugin need to have ``HotReload`` flag after ```PluginClass : Plugin``` like this ```Public class PluginClass : Plugin, HotReload``` - Now server will load and reload this plugin in runtime.
+
+Important: For HotReload plugins you are supposed to design "restart" plugin system during Reload process where it doesn't happen automatically. For example if your plugin spawned NPC entity at ```OnLoad``` you have two options:
+* Despawn entity with "OnUnload" to spawn it again "OnReload"
+* Keep entity spawned and you wont need to call spawn ```OnReload```
 ```
-public override void OnUnload()
+public override void OnReload()
 {
-    Console.WriteLine("Plugin unloaded");
+    Console.WriteLine("Plugin reloaded");
 }
 ```
 
@@ -62,6 +66,43 @@ public override void OnPacketSent(PacketEvent ev)
     {
         textMessage.Message = $"{textMessage.Username} said {textMessage.Message}"; //let's edit TextMessage packet
         textMessage.Username = "";
+    }
+}
+```
+
+## OnPlayerAttackedEntity(PlayerAttackedEntityEvent)
+```PlayerAttackedEntityEvent``` supports ```GetPlayer()```, ```GetEntity()```
+
+This event is called when player is attacking server entities.
+This example is showing how to print notifiactions about entities that player have attacked.
+```
+public override void OnPlayerAttackedEntity(PlayerAttackedEntityEvent ev)
+{
+    var player = ev.GetPlayer();
+    var entity = ev.GetEntity();
+
+    Console.WriteLine($"{player.Username} hit {entity.ActorType}");
+}
+```
+
+This is also how you can check if player is clicking on NPCs in server minigames hub.
+```
+public override void OnPlayerAttackedEntity(PlayerAttackedEntityEvent ev)
+{
+    var entity = ev.GetEntity();
+    var player = ev.GetPlayer();
+    var server = player.CurrentWorld;
+
+    if (server.LevelName == "hub")
+    {
+        if (entity == hub1.tntRun) //way 1
+        {
+            //join server
+        }
+        if (entity.NameTag == "TNT RUN") //another way
+        {
+            //join server
+        }
     }
 }
 ```
