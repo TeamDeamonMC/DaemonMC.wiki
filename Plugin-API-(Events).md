@@ -116,6 +116,22 @@ public override void OnPlayerAttackedEntity(PlayerAttackedEntityEvent ev)
 }
 ```
 
+## OnPlayerAttackedPlayer(PlayerAttackedPlayerEvent)
+```PlayerAttackedPlayerEvent``` supports ```GetAttacker()```, ```GetVictim()```
+
+This event is called when player is attacking other players. This is main event for PvP.
+```
+public override void OnPlayerAttackedPlayer(PlayerAttackedPlayerEvent ev)
+{
+    var attacker = ev.GetAttacker();
+    var victim = ev.GetVictim();
+
+    Console.WriteLine($"{attacker.Username} hit {victim.Username}");
+
+    //custom PvP logic for player damage, health etc.
+}
+```
+
 ## OnPlayerJoined(PlayerJoinedEvent)
 ```PlayerJoinedEvent``` supports ```GetPlayer()```
 
