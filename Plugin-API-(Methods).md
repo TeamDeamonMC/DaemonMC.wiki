@@ -526,4 +526,4 @@ If bool is set to false you will need to resend chunks to players right after `S
 ```world.SetBlock(new DiamondBlock(), 10, 5, 2);```
 
 ### SetBlock(Block, Vector3, bool(optional))
-Place real block in specified world from player position. Usage same as 
+Place real block in specified world from player position. Usage is same as [SetBlock(Block, int, int, int, bool(optional))](https://github.com/TeamDeamonMC/DaemonMC/wiki/Plugin-API-(Methods)#setblockblock-int-int-int-booloptional)
