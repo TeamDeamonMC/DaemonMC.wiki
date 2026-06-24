@@ -519,3 +519,11 @@ Send tooltip message.
 ![tip](https://github.com/user-attachments/assets/fceaadae-7a8e-4eb7-a5b9-7777f3f815f9)
 
 
+### SetBlock(Block, int, int, int, bool(optional))
+Place real block in specified world using block coordinates system. Bool let's disable sending block updates. Setting bool to false is recomended for creating large structures so it won't overload networking.
+If bool is set to false you will need to resend chunks to players right after `SetBlock`.
+
+```world.SetBlock(new DiamondBlock(), 10, 5, 2);```
+
+### SetBlock(Block, Vector3, bool(optional))
+Place real block in specified world from player position. Usage same as 
