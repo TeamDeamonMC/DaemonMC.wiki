@@ -397,6 +397,14 @@ Set custom player permissions using [PermissionSet](https://github.com/TeamDeamo
 
 ```player.SetPermissions(new PermissionSet() { Build = true, Mine = false, AttackMobs = true });```
 
+### ShowBossBar(string, float, float (optional))
+Initialize and show bossbar to the player.
+From code below value `10` is telling in how many blocks bossbar should be split. Value `0.3f` is percentage value of the bossbar how full it should be. It's minimum value is always 0.0f and max value is 1.0f.
+
+```player.ShowBossBar("Current streak", 10, 0.3f);```
+
+![bossbar](https://github.com/user-attachments/assets/e019d4e3-8392-4fd7-98dd-2150594842c5)
+
 ### Teleport(Vector3)
 Teleport player to specified location.
 
