@@ -296,8 +296,11 @@ Destroy and hide bossbar that was created using [ShowBossBar(string, float, floa
 ```player.HideBossBar()```
 
 In case if you just want to update bossbar values you don't need to use [HideBossBar()](https://github.com/TeamDeamonMC/DaemonMC/wiki/Plugin-API-(Methods)#hidebossbar). Instead you can use these methods:
+
 [SetBossBarColor(BossBarColor)](https://github.com/TeamDeamonMC/DaemonMC/wiki/Plugin-API-(Methods)#setbossbarcolorbossbarcolor) - to update bossbar color
+
 [SetBossBarTitle(string)](https://github.com/TeamDeamonMC/DaemonMC/wiki/Plugin-API-(Methods)#setbossbartitlestring) - to update bossbar title
+
 [SetBossBarValue(float)](https://github.com/TeamDeamonMC/DaemonMC/wiki/Plugin-API-(Methods)#setbossbarvaluefloat) - to update bossbar value
 
 ### Kick(String)
