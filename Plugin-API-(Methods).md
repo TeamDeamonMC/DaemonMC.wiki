@@ -289,6 +289,12 @@ Clear all on-screen titles and popups.
 
 ```player.ClearTitle()```
 
+### HideBossBar()
+
+Destroy and hide bossbar that was created using [ShowBossBar(string, float, float (optional))](https://github.com/TeamDeamonMC/DaemonMC/wiki/Plugin-API-(Methods)#showbossbarstring-float-float-optional).
+
+```player.HideBossBar()```
+
 ### Kick(String)
 Disconnect player from the server with message.
 
@@ -381,6 +387,26 @@ Send title and subtitle messages.
 ```player.SendTitle("hi hi text message", "more text");```
 
 ![title](https://github.com/user-attachments/assets/12b529e1-dddc-45cb-8afd-a9a0dd9814eb)
+
+### SetBossBarColor(BossBarColor)
+Set color of the bossbar. Color values can be found in `BossBarColor` class.
+
+```player.SetBossBarColor(BossBarColor.Yellow);```
+
+Possible BossBarColor values are:
+`Pink, Blue, Red, Green, Yellow, Purple, RebeccaPurple, White`
+
+![bossbarcolor](https://github.com/user-attachments/assets/e41b97e1-0a67-47c0-a0a5-c0b5ef3df995)
+
+### SetBossBarTitle(string)
+Set title of the bossbar.
+
+```player.SetBossBarTitle("Current streak");```
+
+### SetBossBarValue(float)
+Set value of the bossbar how full it should be. Minimum value is 0.0f and max value is 1.0f.
+
+```player.SetBossBarValue(0.4f);```
 
 ### SetFlag(ActorFlags, Bool)
 Enable (Bool - true) or disable (Bool - false) [ActorFlags](https://github.com/TeamDeamonMC/DaemonMC/blob/main/DaemonMC/Network/Enumerations/ActorFlags.cs) data for the player.
