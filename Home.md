@@ -15,6 +15,6 @@ API methods for bossbars are part of [Player](https://github.com/TeamDeamonMC/Da
 API methods for bossbars:
 * [ShowBossBar(string, float, float (optional))](https://github.com/TeamDeamonMC/DaemonMC/wiki/Plugin-API-(Methods)#showbossbarstring-float-float-optional) - To initialize the bossbar.
 * [HideBossBar()](https://github.com/TeamDeamonMC/DaemonMC/wiki/Plugin-API-(Methods)#hidebossbar) - To destroy the bossbar
-* [SetBossBarTitle(string)](https://github.com/TeamDeamonMC/DaemonMC/wiki/Plugin-API-(Methods)#setbossbartitlestring) - To set bossbar title
-* [SetBossBarValue(float)](https://github.com/TeamDeamonMC/DaemonMC/wiki/Plugin-API-(Methods)#setbossbarvaluefloat) - To set bossbar value
-* [SetBossBarColor(BossBarColor)](https://github.com/TeamDeamonMC/DaemonMC/wiki/Plugin-API-(Methods)#setbossbarcolorbossbarcolor) - To set bossbar color
+* [SetBossBarTitle(string)](https://github.com/TeamDeamonMC/DaemonMC/wiki/Plugin-API-(Methods)#setbossbartitlestring) - To change bossbar title
+* [SetBossBarValue(float)](https://github.com/TeamDeamonMC/DaemonMC/wiki/Plugin-API-(Methods)#setbossbarvaluefloat) - To change bossbar value
+* [SetBossBarColor(BossBarColor)](https://github.com/TeamDeamonMC/DaemonMC/wiki/Plugin-API-(Methods)#setbossbarcolorbossbarcolor) - To change bossbar color
