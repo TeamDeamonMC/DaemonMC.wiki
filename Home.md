@@ -11,8 +11,8 @@ Below are sorted some API methods that belongs to same system but are scattered 
 Bossbar is bar at the top of the screen that is supposed to track health of the boss mob but in our case it is used for everything that you can imagine and maybe more like streak, friends online, various timers and counters. DaemonMC API provides extremly simple access and manipulations with bossbars. Currently only one bossbar is supported by the player at the same time.
 
 API methods for bossbars:
-`[ShowBossBar(string, float, float (optional))](https://github.com/TeamDeamonMC/DaemonMC/wiki/Plugin-API-(Methods)#showbossbarstring-float-float-optional)` - To initialize the bossbar.
-`[HideBossBar()](https://github.com/TeamDeamonMC/DaemonMC/wiki/Plugin-API-(Methods)#hidebossbar)` - To destroy the bossbar
-`[SetBossBarTitle(string)](https://github.com/TeamDeamonMC/DaemonMC/wiki/Plugin-API-(Methods)#setbossbartitlestring)` - To set bossbar title
-`[SetBossBarValue(float)](https://github.com/TeamDeamonMC/DaemonMC/wiki/Plugin-API-(Methods)#setbossbarvaluefloat)` - To set bossbar value
-`[SetBossBarColor(BossBarColor)](https://github.com/TeamDeamonMC/DaemonMC/wiki/Plugin-API-(Methods)#setbossbarcolorbossbarcolor)` - To set bossbar color
+* `[ShowBossBar(string, float, float (optional))](https://github.com/TeamDeamonMC/DaemonMC/wiki/Plugin-API-(Methods)#showbossbarstring-float-float-optional)` - To initialize the bossbar.
+* `[HideBossBar()](https://github.com/TeamDeamonMC/DaemonMC/wiki/Plugin-API-(Methods)#hidebossbar)` - To destroy the bossbar
+* `[SetBossBarTitle(string)](https://github.com/TeamDeamonMC/DaemonMC/wiki/Plugin-API-(Methods)#setbossbartitlestring)` - To set bossbar title
+* `[SetBossBarValue(float)](https://github.com/TeamDeamonMC/DaemonMC/wiki/Plugin-API-(Methods)#setbossbarvaluefloat)` - To set bossbar value
+* `[SetBossBarColor(BossBarColor)](https://github.com/TeamDeamonMC/DaemonMC/wiki/Plugin-API-(Methods)#setbossbarcolorbossbarcolor)` - To set bossbar color
