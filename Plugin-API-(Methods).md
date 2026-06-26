@@ -439,6 +439,14 @@ From code below value `10` is telling in how many blocks bossbar should be split
 
 ![bossbar](https://github.com/user-attachments/assets/e019d4e3-8392-4fd7-98dd-2150594842c5)
 
+In case if you just want to update bossbar values you don't need to use [HideBossBar()](https://github.com/TeamDeamonMC/DaemonMC/wiki/Plugin-API-(Methods)#hidebossbar). Instead you can use these methods:
+
+[SetBossBarColor(BossBarColor)](https://github.com/TeamDeamonMC/DaemonMC/wiki/Plugin-API-(Methods)#setbossbarcolorbossbarcolor) - to update bossbar color
+
+[SetBossBarTitle(string)](https://github.com/TeamDeamonMC/DaemonMC/wiki/Plugin-API-(Methods)#setbossbartitlestring) - to update bossbar title
+
+[SetBossBarValue(float)](https://github.com/TeamDeamonMC/DaemonMC/wiki/Plugin-API-(Methods)#setbossbarvaluefloat) - to update bossbar value
+
 ### Teleport(Vector3)
 Teleport player to specified location.
 
