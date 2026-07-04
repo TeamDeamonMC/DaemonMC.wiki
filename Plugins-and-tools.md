@@ -1,4 +1,4 @@
-# Plugins and tools powered by DaemonMC and for DaemonMC
+Plugins and tools powered by DaemonMC and for DaemonMC
 
 ## Plugin list
 
