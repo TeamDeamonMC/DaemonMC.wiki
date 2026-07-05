@@ -1,31 +1,51 @@
-## OnLoad()
-This event is called one time at server startup.
+## OnInventoryAction(InventoryActionEvent)
+```InventoryActionEvent``` supports ```GetPlayer()```, ```GetAction()```, ``` GetActionType()```, ``` GetSourceSlot()```, ``` GetDestinationSlot()```, ``` GetSourceItem()```, ``` GetDestinationItem()```, ``` GetSourceInventory()```, ``` GetDestinationInventory()```, ```Cancel()```
+
+This event is called when player performs any kind of inventory action. 
+
+Action values are set before action is perfomed. That means for example if player have nothing in cursor inventory UI `TakeAction` `GetDestinationItem` will always return `Air` because event is called before action is completed.
+
+Example is showing how to prevent player from taking specific item from inventory. You can also check item for varios things like nbt tags.
+
 ```
-public override void OnLoad()
+public override void OnInventoryAction(InventoryActionEvent ev)
 {
-    Console.WriteLine("Plugin loaded");
+    var player = ev.GetPlayer();
+    var action = ev.GetAction();
+    var item = ev.GetSourceItem();
+
+    if (action is TakeAction)
+    {
+        if (item is EnchantedBook)
+        {
+            ev.Cancel();
+        }
+    }
 }
 ```
 
-## OnUnload()
-This event is called one time at server shutdown.
+You can use various even API methods to check check for a lot of action types. For example this will prevent player from placing items in anvil.
+
 ```
-public override void OnUnload()
+var player = ev.GetPlayer();
+var action = ev.GetAction();
+var inventory = ev.GetDestinationInventory();
+
+if (action is PlaceAction)
 {
-    Console.WriteLine("Plugin unloaded");
+    if (inventory == ContainerEnumName.AnvilInputContainer)
+    {
+        ev.Cancel();
+    }
 }
 ```
 
-## OnReload()
-This event is when plugin is reloaded (replaced, modified, renamed, added into Plugins folder). To use this feature plugin need to have ``HotReload`` flag after ```PluginClass : Plugin``` like this ```Public class PluginClass : Plugin, HotReload``` - Now server will load and reload this plugin in runtime.
+You can also use this to cancel all inventory actions. Probably useful for lobby servers or worlds. But to use this for specific world you will need to use if on `player.CurrentWorld` like `if(player.CurrentWorld.LevelName == "Hub1")`
 
-Important: For HotReload plugins you are supposed to design "restart" plugin system during Reload process where it doesn't happen automatically. For example if your plugin spawned NPC entity at ```OnLoad``` you have two options:
-* Despawn entity with "OnUnload" to spawn it again "OnReload"
-* Keep entity spawned and you wont need to call spawn ```OnReload```
 ```
-public override void OnReload()
+public override void OnInventoryAction(InventoryActionEvent ev)
 {
-    Console.WriteLine("Plugin reloaded");
+    ev.Cancel();
 }
 ```
 
@@ -220,5 +240,36 @@ public override void OnPlayerSkinChanged(PlayerSkinChangedEvent ev)
     {
         ev.Cancel();
     }
+}
+```
+
+## OnReload()
+This event is when plugin is reloaded (replaced, modified, renamed, added into Plugins folder). To use this feature plugin need to have ``HotReload`` flag after ```PluginClass : Plugin``` like this ```Public class PluginClass : Plugin, HotReload``` - Now server will load and reload this plugin in runtime.
+
+Important: For HotReload plugins you are supposed to design "restart" plugin system during Reload process where it doesn't happen automatically. For example if your plugin spawned NPC entity at ```OnLoad``` you have two options:
+* Despawn entity with "OnUnload" to spawn it again "OnReload"
+* Keep entity spawned and you wont need to call spawn ```OnReload```
+```
+public override void OnReload()
+{
+    Console.WriteLine("Plugin reloaded");
+}
+```
+
+## OnLoad()
+This event is called one time at server startup.
+```
+public override void OnLoad()
+{
+    Console.WriteLine("Plugin loaded");
+}
+```
+
+## OnUnload()
+This event is called one time at server shutdown.
+```
+public override void OnUnload()
+{
+    Console.WriteLine("Plugin unloaded");
 }
 ```
