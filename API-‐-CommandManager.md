@@ -105,7 +105,7 @@ CommandManager.Register(new Command("playertest", "player test command.", 0, new
 
 public static void Action(CommandAction action)
 {
-    Player player = StringParameter.Get(action, 0); //player value from command
+    List<Player> players = StringParameter.Get(action, 0); //players value from command
 }
 
 ### Vector3P(string, bool(optional))
