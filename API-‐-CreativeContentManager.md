@@ -3,7 +3,7 @@
 Add new CreativeItemGroup entry with items. This is main function used to add item to creative inventory. Example how to create item group with planks types.
 
 ```
-var creativeItemGroup = new CreativeItemGroup(CreativeCategoryType.Construction, "itemGroup.name.planks", new OakPlanks());
+var group = new CreativeItemGroup(CreativeCategoryType.Construction, "itemGroup.name.planks", new OakPlanks());
 group.AddItem(new OakPlanks());
 group.AddItem(new SprucePlanks());
 CreativeContentManager.AddGroup(creativeItemGroup);
