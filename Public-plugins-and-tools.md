@@ -4,6 +4,7 @@ Plugins and tools powered by DaemonMC and for DaemonMC
 
 | Name | Description | Source | Download |
 | ------- | ------- | ------- | ------- |
+| CreativeInventory | Vanilla creative inventory for DaemonMC | [https://github.com/TeamDeamonMC/CreativeInventory](https://github.com/TeamDeamonMC/CreativeInventory) | [1.0.0](https://github.com/TeamDeamonMC/CreativeInventory/releases/download/1.0.0/CreativeInventory.dll)
 | ModSys | Moderation plugin for DaemonMC | [https://github.com/TeamDeamonMC/ModSys](https://github.com/TeamDeamonMC/ModSys) | No released |
 | VanillaCommands | Plugin that adds vanilla commands to DaemonMC | [https://github.com/TeamDeamonMC/VanillaCommands](https://github.com/TeamDeamonMC/VanillaCommands) | No released |
 
