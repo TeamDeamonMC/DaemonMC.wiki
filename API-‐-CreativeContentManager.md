@@ -1,7 +1,3 @@
-This page includes all API methods supported by DaemonMC for CreativeContentManager.
-
-Other variables and functions that are not mentioned here but also can be called from other sources are not safe and may change in future without warning. Methods below are safe, static, changes in rare cases and usually are backward compatible.
-
 ## AddGroup(CreativeItemGroup)
 Add new CreativeItemGroup entry with items. This is main function used to add item to creative inventory. Example how to create item group with planks types.
 
