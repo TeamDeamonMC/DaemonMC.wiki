@@ -1,3 +1,4 @@
+# CreativeContentManager
 ## AddGroup(CreativeItemGroup)
 Add new CreativeItemGroup entry with items. This is main function used to add item to creative inventory. Example how to create item group with planks types.
 
@@ -22,4 +23,31 @@ Get CreativeItemGroup object from group name. Useful for modifying group or addi
 
 ```
 CreativeItemGroup group = CreativeContentManager.GetGroup("itemGroup.name.planks");
+```
+
+# CreativeItemGroup
+
+## AddItem(Item)
+Add item into CreativeItemGroup group.
+
+```
+var creativeItemGroup = new CreativeItemGroup(CreativeCategoryType.Construction, "itemGroup.name.planks", new OakPlanks());
+group.AddItem(new OakPlanks());
+CreativeContentManager.AddGroup(creativeItemGroup);
+```
+
+## GetItemByName(string)
+Get Item object from item name.
+
+```
+var group = CreativeContentManager.GetGroup("itemGroup.name.planks");
+Item item = group.GetItemByName("minecraft:oak_planks");
+```
+
+## RemoveItem(string)
+Remove item from CreativeItemGroup.
+
+```
+var group = CreativeContentManager.GetGroup("itemGroup.name.planks");
+group.RemoveItem("minecraft:oak_planks");
 ```
