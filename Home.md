@@ -2,12 +2,13 @@
 Here you can find everything related to plugins and more.
 
 # About API
-Plugin API in this page is split into classes in alphabetical order similar to software's internal structure.<br>
-Below are sorted some API methods that belongs to same system but are scattered across the wiki because of this class structure and alphabetical order.
 
 This page includes all plugin API methods supported by DaemonMC.
 
 Other variables and functions that are not mentioned here but also can be called from other sources are not safe and may change in future without warning. Methods below are safe, static, changes in rare cases and usually are backward compatible.
+
+Plugin API in this page is split into classes in alphabetical order similar to software's internal structure.<br>
+Below are sorted some API methods that belongs to same system but are scattered across the wiki because of this class structure and alphabetical order.
 
 ## Bossbars
 ![bossbar](https://github.com/user-attachments/assets/31cc2598-d4bc-4563-b914-161edff96315)
