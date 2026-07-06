@@ -39,10 +39,10 @@ Bool after parameter tells if parameter is optional and command can be executed 
 
 public static void Action(CommandAction action)
 {
-    var targets = ParameterData.GetPlayers(action, 0);
-    var item = ParameterData.GetItem(action, 1);
-    var count = ParameterData.GetInt(action, 2);
-    var data = ParameterData.GetInt(action, 3); 
+    var targets = action.GetPlayers();
+    var item = action.GetItem();
+    var count = action.GetInt();
+    var data = action.GetInt();
 
     foreach (var target in targets)
     {
@@ -69,7 +69,7 @@ CommandManager.Register(new Command("inttest", "int test command.", 0, new List<
 
 public static void Action(CommandAction action)
 {
-    int number = ParameterData.GetInt(action, 0); //int value from command
+    int number = action.GetInt(action, 0); //int value from command
 }
 ```
 
@@ -81,7 +81,7 @@ CommandManager.Register(new Command("floattest", "float test command.", 0, new L
 
 public static void Action(CommandAction action)
 {
-    float number = ParameterData.GetFloat(action, 0); //float value from command
+    float number = action.GetFloat(action, 0); //float value from command
 }
 ```
 
@@ -93,7 +93,7 @@ CommandManager.Register(new Command("stringtest", "string test command.", 0, new
 
 public static void Action(CommandAction action)
 {
-    string text = ParameterData.GetString(action, 0); //string value from command
+    string text = action.GetString(action, 0); //string value from command
 }
 ```
 
@@ -105,7 +105,7 @@ CommandManager.Register(new Command("playertest", "player test command.", 0, new
 
 public static void Action(CommandAction action)
 {
-    List<Player> players = ParameterData.GetPlayers(action, 0); //players value from command
+    List<Player> players = action.GetPlayers(action, 0); //players value from command
 }
 
 ### Vector3P(string, bool(optional))
@@ -116,7 +116,7 @@ CommandManager.Register(new Command("vec3test", "vec3 test command.", 0, new Lis
 
 public static void Action(CommandAction action)
 {
-    Vector3 position = ParameterData.GetVector3(action, 0); //vector3 value from command
+    Vector3 position = action.GetVector3(action, 0); //vector3 value from command
 }
 
 ### JsonP(string, bool(optional))
@@ -127,7 +127,7 @@ CommandManager.Register(new Command("jsontest", "json test command.", 0, new Lis
 
 public static void Action(CommandAction action)
 {
-    string json = ParameterData.GetJson(action, 0); //JSON value from command
+    string json = action.GetJson(action, 0); //JSON value from command
 }
 
 ### EnumP(string, bool(optional))
@@ -138,7 +138,7 @@ CommandManager.Register(new Command("enumtest", "enum test command.", 0, new Lis
 
 public static void Action(CommandAction action)
 {
-    string enum = ParameterData.GetEnum(action, 0); //enum value from command
+    string enum = action.GetEnum(action, 0); //enum value from command
 }
 
 ### BoolP(string, bool(optional))
@@ -149,7 +149,7 @@ CommandManager.Register(new Command("booltest", "booltest command.", 0, new List
 
 public static void Action(CommandAction action)
 {
-    bool test = ParameterData.GetBool(action, 0); //bool value from command
+    bool test = action.GetBool(action, 0); //bool value from command
 }
 
 ### ItemP(string, bool(optional))
@@ -160,21 +160,26 @@ CommandManager.Register(new Command("bitemtest", "itemtest command.", 0, new Lis
 
 public static void Action(CommandAction action)
 {
-    Item item = ParameterData.GetItem(action, 0); //item value from command
+    Item item = action.GetItem(action, 0); //item value from command
 }
 
-## (parameter type).Get(CommandAction, int);
-.get is function that returns specific value from CommandAction using index (int) where parameter is located in Command.
+## action.Get...();
+action.Get...() are functions that returns specific value from CommandAction using index (int) where parameter is located in Command.
 
-For example in here first parameter is `new PlayerP("player")` so index `0` is where we will need to get player parameter so it is `PlayerParameter.Get(action, 0)`. Next parameter is command is new ItemP("ItemName", true), so it's index is `1` because it is secound parameter in command that means it is accessible with `item = ItemParameter.Get(action, 1)` where `1` is secound index
+For example in here first parameter is `new PlayerP("player")` then we will also need to read it first so it is `var targets = action.GetPlayers()` next parameter is `new ItemP("ItemName", true)` so we will need to read Item next `var item = action.GetItem();`. 
+
+It is really important to keep right order otherwise you will get wrong values or errors because parameters and read functions need to match in right order how command was sent.
+
 ```
 CommandManager.Register(new Command("clear", "Clears items from player inventory.", 0, new List<Parameter>() { new PlayerP("player"), new ItemP("ItemName", true), new IntP("data", true), new IntP("maxCount", true) }), Clear.Action);
 
 public static void Action(CommandAction action)
 {
-    var targets = ParameterData.GetPlayers(action, 0);
-    var item = ParameterData.GetItem(action, 1);
-    var data = ParameterData.GetInt(action, 2);
-    var maxCount = ParameterData.GetInt(action, 3);
+    var targets = action.GetPlayers(); // first because it is first in List<Parameter>()
+    var item = action.GetItem(); // secound because it is secound in List<Parameter>()
+    var count = action.GetInt(); // third because it is third ... so on
+    var data = action.GetInt();
 }
-``
+```
+
+Since you need to keep Get functions in right order, just in case if some parameter can't be read you can use `action.GetUnkown()` to get it's value in object type or `action.Skip()` function to skip this parameter and read next one.
