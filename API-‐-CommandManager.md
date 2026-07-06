@@ -39,10 +39,10 @@ Bool after parameter tells if parameter is optional and command can be executed 
 
 public static void Action(CommandAction action)
 {
-    var targets = PlayerParameter.Get(action, 0);
-    var item = ItemParameter.Get(action, 1);
-    var data = IntParameter.Get(action, 2);
-    var maxCount = IntParameter.Get(action, 3);
+    var targets = CommandManager.GetPlayers(action, 0);
+    var item = CommandManager.GetItem(action, 1);
+    var count = CommandManager.GetInt(action, 2);
+    var data = CommandManager.GetInt(action, 3); 
 
     foreach (var target in targets)
     {
@@ -69,7 +69,7 @@ CommandManager.Register(new Command("inttest", "int test command.", 0, new List<
 
 public static void Action(CommandAction action)
 {
-    int number = IntParameter.Get(action, 0); //int value from command
+    int number = CommandManager.GetInt(action, 0); //int value from command
 }
 ```
 
@@ -81,7 +81,7 @@ CommandManager.Register(new Command("floattest", "float test command.", 0, new L
 
 public static void Action(CommandAction action)
 {
-    float number = FloatParameter.Get(action, 0); //float value from command
+    float number = CommandManager.GetFloat(action, 0); //float value from command
 }
 ```
 
@@ -93,7 +93,7 @@ CommandManager.Register(new Command("stringtest", "string test command.", 0, new
 
 public static void Action(CommandAction action)
 {
-    string text = StringParameter.Get(action, 0); //string value from command
+    string text = CommandManager.GetString(action, 0); //string value from command
 }
 ```
 
@@ -105,7 +105,7 @@ CommandManager.Register(new Command("playertest", "player test command.", 0, new
 
 public static void Action(CommandAction action)
 {
-    List<Player> players = StringParameter.Get(action, 0); //players value from command
+    List<Player> players = CommandManager.GetPlayers(action, 0); //players value from command
 }
 
 ### Vector3P(string, bool(optional))
@@ -116,7 +116,7 @@ CommandManager.Register(new Command("vec3test", "vec3 test command.", 0, new Lis
 
 public static void Action(CommandAction action)
 {
-    Vector3 position = StringParameter.Get(action, 0); //vector3 value from command
+    Vector3 position = CommandManager.GetVector3(action, 0); //vector3 value from command
 }
 
 ### JsonP(string, bool(optional))
@@ -127,7 +127,7 @@ CommandManager.Register(new Command("jsontest", "json test command.", 0, new Lis
 
 public static void Action(CommandAction action)
 {
-    string json = JsonParameter.Get(action, 0); //JSON value from command
+    string json = CommandManager.GetJson(action, 0); //JSON value from command
 }
 
 ### EnumP(string, bool(optional))
@@ -138,7 +138,7 @@ CommandManager.Register(new Command("enumtest", "enum test command.", 0, new Lis
 
 public static void Action(CommandAction action)
 {
-    string enum = EnumParameter.Get(action, 0); //enum value from command
+    string enum = CommandManager.GetEnum(action, 0); //enum value from command
 }
 
 ### BoolP(string, bool(optional))
@@ -149,7 +149,7 @@ CommandManager.Register(new Command("booltest", "booltest command.", 0, new List
 
 public static void Action(CommandAction action)
 {
-    bool test = BoolParameter.Get(action, 0); //bool value from command
+    bool test = CommandManager.GetBool(action, 0); //bool value from command
 }
 
 ### ItemP(string, bool(optional))
@@ -160,7 +160,7 @@ CommandManager.Register(new Command("bitemtest", "itemtest command.", 0, new Lis
 
 public static void Action(CommandAction action)
 {
-    Item item = BoolParameter.Get(action, 0); //item value from command
+    Item item = CommandManager.GetItem(action, 0); //item value from command
 }
 
 ## (parameter type).Get(CommandAction, int);
@@ -172,9 +172,9 @@ CommandManager.Register(new Command("clear", "Clears items from player inventory
 
 public static void Action(CommandAction action)
 {
-    var targets = PlayerParameter.Get(action, 0);
-    var item = ItemParameter.Get(action, 1);
-    var data = IntParameter.Get(action, 2);
-    var maxCount = IntParameter.Get(action, 3);
+    var targets = CommandManager.GetPlayers(action, 0);
+    var item = CommandManager.GetItem(action, 1);
+    var data = CommandManager.GetInt(action, 2);
+    var maxCount = CommandManager.GetInt(action, 3);
 }
 ``
