@@ -65,13 +65,103 @@ If optional bool is true - optional, command can be executed without this value,
 Add int parameter to the command.
 
 ```
-CommandManager.Register(new Command("inttest", "int test command.", 0, new List<Parameter>() { new int("int value", true) }), Action);
+CommandManager.Register(new Command("inttest", "int test command.", 0, new List<Parameter>() { new IntP("int value") }), Action);
 
 public static void Action(CommandAction action)
 {
     int number = IntParameter.Get(action, 0); //int value from command
 }
 ```
+
+### FloatP(string, bool(optional))
+Add float parameter to the command.
+
+```
+CommandManager.Register(new Command("floattest", "float test command.", 0, new List<Parameter>() { new FloatP("float value") }), Action);
+
+public static void Action(CommandAction action)
+{
+    float number = FloatParameter.Get(action, 0); //float value from command
+}
+```
+
+### StringP(string, bool(optional))
+Add string parameter to the command.
+
+```
+CommandManager.Register(new Command("stringtest", "string test command.", 0, new List<Parameter>() { new StringP("string value") }), Action);
+
+public static void Action(CommandAction action)
+{
+    string text = StringParameter.Get(action, 0); //string value from command
+}
+```
+
+### PlayerP(string, bool(optional))
+Add Player parameter to the command.
+
+```
+CommandManager.Register(new Command("playertest", "player test command.", 0, new List<Parameter>() { new PlayerP("player value") }), Action);
+
+public static void Action(CommandAction action)
+{
+    Player player = StringParameter.Get(action, 0); //player value from command
+}
+
+### Vector3P(string, bool(optional))
+Add Vector3 position parameter to the command.
+
+```
+CommandManager.Register(new Command("vec3test", "vec3 test command.", 0, new List<Parameter>() { new Vector3P("vector3 value") }), Action);
+
+public static void Action(CommandAction action)
+{
+    Vector3 position = StringParameter.Get(action, 0); //vector3 value from command
+}
+
+### JsonP(string, bool(optional))
+Add Json parameter to the command.
+
+```
+CommandManager.Register(new Command("jsontest", "json test command.", 0, new List<Parameter>() { new JsonP("json value") }), Action);
+
+public static void Action(CommandAction action)
+{
+    string json = JsonParameter.Get(action, 0); //JSON value from command
+}
+
+### EnumP(string, bool(optional))
+Add enum parameter to the command.
+
+```
+CommandManager.Register(new Command("enumtest", "enum test command.", 0, new List<Parameter>() { new EnumP("enumvalue") }), Action);
+
+public static void Action(CommandAction action)
+{
+    string enum = EnumParameter.Get(action, 0); //enum value from command
+}
+
+### BoolP(string, bool(optional))
+Add bool parameter to the command.
+
+```
+CommandManager.Register(new Command("booltest", "booltest command.", 0, new List<Parameter>() { new BoolP("boolvalue") }), Action);
+
+public static void Action(CommandAction action)
+{
+    bool test = BoolParameter.Get(action, 0); //bool value from command
+}
+
+### ItemP(string, bool(optional))
+Add item parameter to the command.
+
+```
+CommandManager.Register(new Command("bitemtest", "itemtest command.", 0, new List<Parameter>() { new BoolP("itemvalue") }), Action);
+
+public static void Action(CommandAction action)
+{
+    Item item = BoolParameter.Get(action, 0); //item value from command
+}
 
 ## (parameter type).Get(CommandAction, int);
 .get is function that returns specific value from CommandAction using index (int) where parameter is located in Command.
