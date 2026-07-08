@@ -29,13 +29,16 @@ Unregister built-in or other registered commands that you don't need.
 ## Command(string, string, byte(optional), List<Parameter>(optional))
 Command can be also initialized using optional permission level and parameters. In example you can see how to register command with permission 0 (anyone can access) and `BoolP` parameter that means alwaysday command will have true and false options.
 
-```CommandManager.Register(new Command("alwaysday", "Locks and unlocks day-night cycle.", 0, new List<Parameter>() { new BoolP("lock", true) }), Action);```
+```
+CommandManager.Register(new Command("alwaysday", "Locks and unlocks day-night cycle.", 0, new List<Parameter>() { new BoolP("lock", true) }), Action);
+```
 
 You can also have multiple parameters and make more complex commands. Example is showing working clear command implementation using these parameters.
 
 Bool after parameter tells if parameter is optional and command can be executed without this parameter otherwise error will be displayed about invalid command syntax. `new IntP("data", true)// true - optional, command can be executed without this value, false - command can't be executed without this parameter`
 
-```CommandManager.Register(new Command("clear", "Clears items from player inventory.", 0, new List<Parameter>() { new PlayerP("player"), new ItemP("ItemName", true), new IntP("data", true), new IntP("maxCount", true) }), Action);
+```
+CommandManager.Register(new Command("clear", "Clears items from player inventory.", 0, new List<Parameter>() { new PlayerP("player"), new ItemP("ItemName", true), new IntP("data", true), new IntP("maxCount", true) }), Action);
 
 public static void Action(CommandAction action)
 {
