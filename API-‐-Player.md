@@ -8,7 +8,7 @@ This example will apply Fire Resistance effect for 200 ticks or 10 seconds. Play
 ## ChangeDimension(Dimension, Vector3(optional))
 Transfer player to another dimension of the World.
 
-```player.ChangeDimension(Dimension.Nether, new Vector3(0, 10, 0))
+```player.ChangeDimension(Dimension.Nether, new Vector3(0, 10, 0))```
 
 ## ChangeWorld(World, Vector3(optional))
 Transfer player to another World.
