@@ -5,7 +5,12 @@ This example will apply Fire Resistance effect for 200 ticks or 10 seconds. Play
 
 ```player.AddEffect(Effects.FireResistance, 200)```
 
-## ChangeWorld(World, Vector3)
+## ChangeDimension(Dimension, Vector3(optional))
+Transfer player to another dimension of the World.
+
+```player.ChangeDimension(Dimension.Nether, new Vector3(0, 10, 0))
+
+## ChangeWorld(World, Vector3(optional))
 Transfer player to another World.
 
 ```player.ChangeWorld("SkyWars", new Vector3(0, 40, 0)) //"SkyWars" is world name for world found in worlds folder "SkyWars.mcworld"```
