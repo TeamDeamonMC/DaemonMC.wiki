@@ -10,7 +10,7 @@ Transfer player to another dimension of the World.
 
 ```player.ChangeDimension(Dimension.Nether, new Vector3(0, 10, 0))```
 
-## ChangeWorld(World, Vector3(optional))
+## ChangeWorld(World, Vector3(optional), Dimension(optional))
 Transfer player to another World.
 
 ```player.ChangeWorld("SkyWars", new Vector3(0, 40, 0)) //"SkyWars" is world name for world found in worlds folder "SkyWars.mcworld"```
