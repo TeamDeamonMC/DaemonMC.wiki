@@ -6,6 +6,10 @@ Clear all on-screen titles and popups.
 
 ```world.ClearTitle()```
 
+## GetDimension(Dimension)
+Get `World` object of another dimension of the world.
+```World netherDimension = world.GetDimension(Dimension.Nether)```
+
 ## Send(Packet)
 Send custom data packet to all players in this World.
 ```
