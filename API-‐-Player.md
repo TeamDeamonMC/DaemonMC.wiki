@@ -10,6 +10,9 @@ Transfer player to another dimension of the World.
 
 ```player.ChangeDimension(Dimension.Nether, new Vector3(0, 10, 0))```
 
+**Tip:** If you need to switch from one world to another dimension of another world you can do simply use -   [GetDimension(Dimension)](https://github.com/TeamDeamonMC/DaemonMC/wiki/API-%E2%80%90-World#getdimensiondimension) like this:
+`Player.ChangeWorld(world.GetDimension(Dimension.Nether));`  where `world` is target world.
+
 ## ChangeWorld(World, Vector3(optional))
 Transfer player to another World.
 
