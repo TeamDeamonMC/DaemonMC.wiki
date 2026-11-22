@@ -52,6 +52,12 @@ Broadcast (Bool - true) or send to only player itself (Bool - false) animation r
 
 ```player.PlayAnimation("CustomSpawnAnimation")```
 
+## ResendChunks()
+todo
+
+## ResendChunk(int, int)
+todo
+
 ## RemoveEffect(Effect)
 Remove effect from player that have been added using [AddEffect(Effect, int(optional), bool(optional)))](https://github.com/TeamDeamonMC/DaemonMC/wiki/Plugin-API-(Methods)#addeffecteffect-intoptional-booloptional) and it's duration is not ended.
 
