@@ -6,9 +6,18 @@ Clear all on-screen titles and popups.
 
 ```world.ClearTitle()```
 
+## GetBiome(int, int, int)
+todo
+
 ## GetDimension(Dimension)
 Get `World` object of another dimension of the world.
 ```World netherDimension = world.GetDimension(Dimension.Nether)```
+
+## RefreshChunks()
+todo
+
+## RefreshChunk(int, int)
+todo
 
 ## Send(Packet)
 Send custom data packet to all players in this World.
@@ -43,6 +52,9 @@ Send chat message from specific source.
 ```world.SendChatMessage("hi hi text message", "Bot1")```
 
 ![chatmessage](https://github.com/user-attachments/assets/cc5a7fa2-83af-42ae-99f4-4bbe0e2da09e)
+
+## SetChunkBiome(int, int, Biome)
+todo
 
 ## SendJukeboxPopup(String)
 Send jukebox like message popup.
@@ -85,6 +97,8 @@ Send tooltip message.
 
 ![tip](https://github.com/user-attachments/assets/fceaadae-7a8e-4eb7-a5b9-7777f3f815f9)
 
+## SetBiome(int, int, int, Biome)
+todo
 
 ## SetBlock(Block, int, int, int, bool(optional))
 Place real block in specified world using block coordinates system. Bool let's disable sending block updates. Setting bool to false is recomended for creating large structures so it won't overload networking.
