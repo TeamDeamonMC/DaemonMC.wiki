@@ -199,7 +199,43 @@ FilledMap MapItem = new FilledMap() { Data = new NbtCompound { new NbtLong("map_
 **Also don't forget if you will use icons or decorations: `new NbtByte("map_display_players", 1)` Without that map won't show icons**
 
 ## SetMapDecorations(long, IEnumerable<MapDecoration> decorations, IEnumerable<MapTrackedObject> (optional))
-Decorations are various interesting icons 
+Decorations are various interesting icons that can be put over and around the map. All possible Decoration values can be found in [MapIcon.cs](https://github.com/TeamDeamonMC/DaemonMC/blob/main/DaemonMC/Network/Enumerations/MapIcon.cs)
+Since this function accepts `IEnumerable` we can simply create list to add all icons that we want to put on the map like
+```
+private static MapDecoration[] FixedIcons =
+{
+    MapDecoration.AtPixel(MapIcon.Mansion, 10, 24, label: "Mansion"),
+    MapDecoration.AtPixel(MapIcon.Monument, 100, 30, label: "Monument"),
+    MapDecoration.AtPixel(MapIcon.VillagePlains, 30, 96, label: "Village"),
+    MapDecoration.AtPixel(MapIcon.TrialChambers, 96, 100, label: "Trial Chambers"),
+    MapDecoration.AtPixel(MapIcon.XWhite, 64, 64, label: "Spawn"),
+};
+```
+And now we can apply them to the map with the same `MapId` with value `2_000_001`
+```
+player.SetMapDecorations(MapId, FixedIcons, FixedIcons.Select((_, i) => MapTrackedObject.ForBlock(new Vector3(i, 0, 0))));
+```
+
+<img width="824" height="651" alt="maps" src="https://github.com/user-attachments/assets/f939f392-4550-4b16-8f74-39bbfc41b440" />
+
+In the same way you can also add players to the map using icons like `MarkerGreen` and update their locations according to player loaction or use builtin functions like [ForPlayer(Player, Vector3, int, MapIcon, string, MapIcon?)](https://github.com/TeamDeamonMC/DaemonMC/blob/main/DaemonMC/Utils/Game/MapDecoration.cs#L41)
+```
+    foreach (var player in Server.GetOnlinePlayers())
+    {
+        if (!IsHoldingMap(player)) continue;
+
+        var world = player.CurrentWorld;
+        if (world == null) continue;
+			
+        var mapCenter = new Vector3(world.SpawnX, 0, world.SpawnZ);
+        var arrow = MapDecoration.ForPlayer(player, mapCenter, label: player.Username);
+			
+        var icons = FixedIcons.Append(arrow);
+        var owners = FixedIcons.Select((_, i) => MapTrackedObject.ForBlock(new Vector3(i, 0, 0))).Append(MapTrackedObject.ForEntity(player.EntityID));
+
+        player.SetMapDecorations(MapId, icons, owners);
+}
+```
 
 ## SetPermissions(PermissionSet)
 Set custom player permissions using [PermissionSet](https://github.com/TeamDeamonMC/DaemonMC/blob/e36cd5715e9782e6fa41adc1b23315c13beb5d32/DaemonMC/Utils/Game/AbilitiesData.cs#L23) values.
