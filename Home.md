@@ -25,7 +25,7 @@ API methods for bossbars:
 * [SetBossBarColor(BossBarColor)](https://github.com/TeamDeamonMC/DaemonMC/wiki/API-%E2%80%90-Player#setbossbarcolorbossbarcolor) - To change bossbar color
 
 ## Map
-<img width="824" height="651" alt="maps" src="https://github.com/user-attachments/assets/f939f392-4550-4b16-8f74-39bbfc41b440" />
+<img width="624" height="451" alt="maps" src="https://github.com/user-attachments/assets/f939f392-4550-4b16-8f74-39bbfc41b440" />
 
 Map is navigation item in vanilla game play but it's something more in DaemonMC. It's highly customisable item that can be used to draw anything using plugin API methods. Supported plugin API methods include:
 * [SetMapData(long, Image)](https://github.com/TeamDeamonMC/DaemonMC/wiki/API-%E2%80%90-Player#setmapdatalong-image) -  To set map data using `Image<Rgba32>`
