@@ -18,6 +18,11 @@ Transfer player to another World.
 **Tip:** If you need to switch from one world to another dimension of another world you can do simply use -   [GetDimension(Dimension)](https://github.com/TeamDeamonMC/DaemonMC/wiki/API-%E2%80%90-World#getdimensiondimension) like this:
 `Player.ChangeWorld(world.GetDimension(Dimension.Nether));`  where `world` is target world.
 
+## ClearMapDecorations(long)
+Remove all map decorations that were added using [SetMapDecorations(long, IEnumerable decorations, IEnumerable (optional))](https://github.com/TeamDeamonMC/DaemonMC/wiki/API-%E2%80%90-Player#setmapdecorationslong-ienumerable-decorations-ienumerable-optional)
+
+`long` value is map id.
+
 ## ClearTitle()
 Clear all on-screen titles and popups.
 
@@ -51,6 +56,9 @@ Move player to specified location. (For longer distances use [Teleport(Vector3)]
 Broadcast (Bool - true) or send to only player itself (Bool - false) animation registered by ResourcePackManager [RegisterAnimation](https://github.com/TeamDeamonMC/DaemonMC/wiki/Plugin-API-(Methods)#registeranimationstring-string-string-stringoptional).
 
 ```player.PlayAnimation("CustomSpawnAnimation")```
+
+## RemoveMapData(long)
+Wipe map data that was set using [SetMapData(long, Image)](https://github.com/TeamDeamonMC/DaemonMC/wiki/API-%E2%80%90-Player#setmapdatalong-image).
 
 ## ResendChunks()
 todo
@@ -220,20 +228,20 @@ player.SetMapDecorations(MapId, FixedIcons, FixedIcons.Select((_, i) => MapTrack
 
 In the same way you can also add players to the map using icons like `MarkerGreen` and update their locations according to player loaction or use builtin functions like [ForPlayer(Player, Vector3, int, MapIcon, string, MapIcon?)](https://github.com/TeamDeamonMC/DaemonMC/blob/main/DaemonMC/Utils/Game/MapDecoration.cs#L41)
 ```
-    foreach (var player in Server.GetOnlinePlayers())
-    {
-        if (!IsHoldingMap(player)) continue;
+foreach (var player in Server.GetOnlinePlayers())
+{
+    if (!IsHoldingMap(player)) continue;
 
-        var world = player.CurrentWorld;
-        if (world == null) continue;
+    var world = player.CurrentWorld;
+    if (world == null) continue;
 			
-        var mapCenter = new Vector3(world.SpawnX, 0, world.SpawnZ);
-        var arrow = MapDecoration.ForPlayer(player, mapCenter, label: player.Username);
+    var mapCenter = new Vector3(world.SpawnX, 0, world.SpawnZ);
+    var arrow = MapDecoration.ForPlayer(player, mapCenter, label: player.Username);
 			
-        var icons = FixedIcons.Append(arrow);
-        var owners = FixedIcons.Select((_, i) => MapTrackedObject.ForBlock(new Vector3(i, 0, 0))).Append(MapTrackedObject.ForEntity(player.EntityID));
+    var icons = FixedIcons.Append(arrow);
+    var owners = FixedIcons.Select((_, i) => MapTrackedObject.ForBlock(new Vector3(i, 0, 0))).Append(MapTrackedObject.ForEntity(player.EntityID));
 
-        player.SetMapDecorations(MapId, icons, owners);
+    player.SetMapDecorations(MapId, icons, owners);
 }
 ```
 
