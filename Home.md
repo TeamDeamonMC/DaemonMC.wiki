@@ -18,11 +18,11 @@ Bossbar is bar at the top of the screen that is supposed to track health of the 
 API methods for bossbars are part of [Player](https://github.com/TeamDeamonMC/DaemonMC/wiki/Plugin-API-(Methods)#player) class.
 
 API methods for bossbars:
-* [ShowBossBar(string, float, float (optional))](https://github.com/TeamDeamonMC/DaemonMC/wiki/API-%E2%80%90-Player#showbossbarstring-float-float-optional) - To initialize the bossbar.
-* [HideBossBar()](https://github.com/TeamDeamonMC/DaemonMC/wiki/API-%E2%80%90-Player#hidebossbar) - To destroy the bossbar
-* [SetBossBarTitle(string)](https://github.com/TeamDeamonMC/DaemonMC/wiki/API-%E2%80%90-Player#setbossbartitlestring) - To change bossbar title
-* [SetBossBarValue(float)](https://github.com/TeamDeamonMC/DaemonMC/wiki/API-%E2%80%90-Player#setbossbarvaluefloat) - To change bossbar value
-* [SetBossBarColor(BossBarColor)](https://github.com/TeamDeamonMC/DaemonMC/wiki/API-%E2%80%90-Player#setbossbarcolorbossbarcolor) - To change bossbar color
+* [Player.ShowBossBar(string, float, float (optional))](https://github.com/TeamDeamonMC/DaemonMC/wiki/API-%E2%80%90-Player#showbossbarstring-float-float-optional) - To initialize the bossbar.
+* [Player.HideBossBar()](https://github.com/TeamDeamonMC/DaemonMC/wiki/API-%E2%80%90-Player#hidebossbar) - To destroy the bossbar
+* [Player.SetBossBarTitle(string)](https://github.com/TeamDeamonMC/DaemonMC/wiki/API-%E2%80%90-Player#setbossbartitlestring) - To change bossbar title
+* [Player.SetBossBarValue(float)](https://github.com/TeamDeamonMC/DaemonMC/wiki/API-%E2%80%90-Player#setbossbarvaluefloat) - To change bossbar value
+* [Player.SetBossBarColor(BossBarColor)](https://github.com/TeamDeamonMC/DaemonMC/wiki/API-%E2%80%90-Player#setbossbarcolorbossbarcolor) - To change bossbar color
 
 ## Map
 <img width="624" height="451" alt="maps" src="https://github.com/user-attachments/assets/f939f392-4550-4b16-8f74-39bbfc41b440" />
