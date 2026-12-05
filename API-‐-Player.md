@@ -166,6 +166,41 @@ Change player display name that other players can see.
 
 ```player.SetNameTag($"Mod {player.username}")```
 
+## SetMapData(long, Image<Rgba32>)
+Set up map data for specific map using encoded `Image<Rgba32>` map `UUID` that is `long` value.
+You will need come up with your own `Image<Rgba32>` impementation here. **Important that image size have to be excatly 128x128.**
+Code to generate test gradient `Image<Rgba32>` object using `SixLabors.ImageSharp`:
+```
+private static Image<Rgba32> DrawGradient()
+{
+   var image = new Image<Rgba32>(128, 128);
+   for (int y = 0; y < 128; y++)
+   {
+      for (int x = 0; x < 128; x++)
+      {
+         image[x, y] = new Rgba32((byte)(x * 2), (byte)(y * 2), 160);
+      }
+   }
+   return image;
+}
+```
+If you want to use PNG picture, using `SixLabors.ImageSharp` it's really simple:
+```
+private const long MapId = 2_000_001;
+var image = Image.Load<Rgba32>("myMap.png");
+player.SetMapData(MapId, image);
+```
+
+**Important:** `MapId` is map identification that have to match `FilledMap` item NBT value. According to code on the top `FilledMap` item have to look like this where `map_uuid` have same value as `MapId` that is `2_000_001`:
+```
+FilledMap MapItem = new FilledMap() { Data = new NbtCompound { new NbtLong("map_uuid", MapId), new NbtByte("map_display_players", 1) } };
+```
+
+**Also don't forget if you will use icons or decorations: `new NbtByte("map_display_players", 1)` Without that map won't show icons**
+
+## SetMapDecorations(long, IEnumerable<MapDecoration> decorations, IEnumerable<MapTrackedObject> (optional))
+Decorations are various interesting icons 
+
 ## SetPermissions(PermissionSet)
 Set custom player permissions using [PermissionSet](https://github.com/TeamDeamonMC/DaemonMC/blob/e36cd5715e9782e6fa41adc1b23315c13beb5d32/DaemonMC/Utils/Game/AbilitiesData.cs#L23) values.
 
